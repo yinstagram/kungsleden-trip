@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light" />
+<meta name="theme-color" content="#F5F0E4" />
+<title>Kungsleden 北段四日 · 國王小徑 — Field Journal No.01 · 吳祖言 2026.06</title>
+<meta name="description" content="Kungsleden 北段四日 · Abisko 到 Nikkaluokta · 2026 年 6 月 · 個人行程準備 field journal" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+<style>
+/* -------------------------------------------------------------------------- */
+/* Tokens                                                                     */
+/* -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light only;
+
+  --paper: #F5F0E4;
+  --paper-alt: #ECE5D2;
+  --ink: #14171C;
+  --ink-soft: #2A2D34;
+  --ink-muted: #5B5E66;
+  --midnight: #0E1B26;
+  --midnight-soft: #15293A;
+  --line: rgba(20,23,28,0.18);
+  --line-soft: rgba(20,23,28,0.10);
+  --line-dark: rgba(245,240,228,0.18);
+  --line-dark-soft: rgba(245,240,228,0.10);
+
+  --amber: #E89F3B;
+  --rust: #A6502E;
+  --ice: #6B8FA3;
+  --moss: #5C6B4A;
+
+  --font-display: "Fraunces", "Cormorant Garamond", "Songti TC", "Noto Serif TC", serif;
+  --font-body: "Manrope", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+
+  --max: 1320px;
+  --pad: clamp(20px, 4vw, 56px);
+
+  --grain-opacity: 0.12;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--rust); color: var(--paper); }
+
+a { color: inherit; }
+
+/* -------------------------------------------------------------------------- */
+/* Grain texture                                                              */
+/* -------------------------------------------------------------------------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.09 0 0 0 0 0.11 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* -------------------------------------------------------------------------- */
+/* Typography                                                                 */
+/* -------------------------------------------------------------------------- */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+.display em, .italic {
+  font-style: italic;
+  font-variation-settings: "opsz" 144;
+  font-weight: 350;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Layout                                                                     */
+/* -------------------------------------------------------------------------- */
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+  position: relative;
+  z-index: 2;
+}
+
+section { position: relative; z-index: 2; }
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.section-head .mono { color: var(--ink-muted); }
+.section-head h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: clamp(28px, 4.2vw, 48px);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0;
+}
+
+.dark .section-head .mono,
+.dark .eyebrow { color: rgba(245,240,228,0.55); }
+.dark .section-head h2 { color: var(--paper); }
+.dark .rule { background: var(--line-dark); }
+
+/* -------------------------------------------------------------------------- */
+/* Top nav strip                                                              */
+/* -------------------------------------------------------------------------- */
+.topstrip {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-soft);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.topstrip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px var(--pad);
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.topstrip .mono { color: var(--ink); }
+.topstrip nav {
+  display: flex;
+  gap: 22px;
+}
+.topstrip nav a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-muted);
+  transition: color .2s;
+}
+.topstrip nav a:hover { color: var(--rust); }
+.topstrip .dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--rust);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Hero                                                                       */
+/* -------------------------------------------------------------------------- */
+.hero {
+  padding: clamp(48px, 8vw, 96px) 0 clamp(64px, 10vw, 120px);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  align-items: center;
+  margin-bottom: 64px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-label span { color: var(--ink-muted); }
+.hero-label span:first-child { color: var(--ink); font-weight: 600; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: end;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 350;
+  font-size: clamp(64px, 11.5vw, 168px);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.hero h1 .zh {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  color: var(--rust);
+  font-size: 0.62em;
+  margin-top: 0.08em;
+}
+
+.hero-sub {
+  margin: 28px 0 0;
+  max-width: 56ch;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.hero-sub b { font-weight: 600; color: var(--ink); }
+
+.hero-right {
+  position: relative;
+}
+.hero-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--paper-alt);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(20,23,28,0.35);
+}
+.hero-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo-credit {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245,240,228,0.92);
+  background: rgba(20,23,28,0.45);
+  padding: 4px 8px;
+  border-radius: 2px;
+  backdrop-filter: blur(4px);
+}
+
+.hero-stats {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.hero-stats .stat {
+  padding: 24px 24px 22px 0;
+  border-right: 1px solid var(--line-soft);
+}
+.hero-stats .stat:last-child { border-right: none; padding-right: 0; }
+.hero-stats .num {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 350;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+}
+.hero-stats .lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 12px;
+}
+
+.hero-credit {
+  margin-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Topo decoration */
+.topo {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.5;
+  z-index: 1;
+}
+.topo-hero {
+  right: -120px;
+  top: 40%;
+  width: 520px;
+  opacity: 0.35;
+}
+
+/* -------------------------------------------------------------------------- */
+/* TL;DR                                                                      */
+/* -------------------------------------------------------------------------- */
+.tldr {
+  padding: clamp(56px, 8vw, 96px) 0;
+  background: var(--paper-alt);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.tldr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.tldr-card {
+  padding: 32px 28px 32px 0;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tldr-card:last-child { border-right: none; }
+.tldr-card:not(:first-child) { padding-left: 28px; }
+.tldr-card .tag {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rust);
+  border: 1px solid var(--rust);
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+.tldr-card h3 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.tldr-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Itinerary (dark)                                                           */
+/* -------------------------------------------------------------------------- */
+.itinerary {
+  background: var(--midnight);
+  color: var(--paper);
+  padding: clamp(72px, 10vw, 120px) 0;
+}
+.itinerary .section-head h2 { color: var(--paper); }
+
+.day {
+  display: grid;
+  grid-template-columns: 90px 1fr 280px;
+  gap: clamp(28px, 4vw, 56px);
+  padding: clamp(36px, 5vw, 56px) 0;
+  border-top: 1px solid var(--line-dark);
+  align-items: start;
+}
+.day:last-of-type { border-bottom: 1px solid var(--line-dark); }
+
+.day-num {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 350;
+  font-style: italic;
+  font-size: 88px;
+  line-height: 0.9;
+  color: var(--amber);
+  letter-spacing: -0.04em;
+}
+
+.day-body h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--paper);
+}
+.day-route {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245,240,228,0.6);
+  margin-bottom: 18px;
+  line-height: 1.7;
+}
+.day-route .arrow {
+  color: var(--rust);
+  margin: 0 4px;
+}
+.day-desc {
+  color: rgba(245,240,228,0.82);
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 60ch;
+  margin: 0 0 18px;
+}
+.day-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-dark);
+  background: rgba(232,159,59,0.06);
+  border-left: 2px solid var(--amber);
+  font-size: 13.5px;
+  color: rgba(245,240,228,0.85);
+  max-width: 60ch;
+  border-radius: 1px;
+}
+.day-warn .mono {
+  color: var(--amber);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.day-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--line-dark);
+  border-radius: 2px;
+}
+.day-stats .cell {
+  padding: 14px 14px;
+  border-right: 1px solid var(--line-dark-soft);
+  border-bottom: 1px solid var(--line-dark-soft);
+}
+.day-stats .cell:nth-child(2n) { border-right: none; }
+.day-stats .cell:nth-last-child(-n+2) { border-bottom: none; }
+.day-stats .k {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,240,228,0.5);
+}
+.day-stats .v {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.1;
+  color: var(--paper);
+  letter-spacing: -0.01em;
+}
+.day-stats .v.hard { color: var(--rust); font-style: italic; font-weight: 350; }
+.day-stats .v.med { color: var(--amber); }
+.day-stats .v.easy { color: var(--moss); }
+
+/* -------------------------------------------------------------------------- */
+/* Map                                                                        */
+/* -------------------------------------------------------------------------- */
+.mapsec { padding: clamp(72px, 10vw, 120px) 0; }
+.map-wrap {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--paper-alt);
+}
+#map {
+  width: 100%;
+  height: clamp(420px, 64vh, 640px);
+  background: var(--paper-alt);
+}
+.map-legend {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-radius: 2px;
+  z-index: 500;
+  max-width: 260px;
+  line-height: 1.9;
+}
+.map-legend .swatch {
+  display: inline-block;
+  width: 14px; height: 2px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.map-legend .swatch.rust { background: var(--rust); }
+.map-legend .swatch.summit {
+  background: repeating-linear-gradient(90deg, var(--amber) 0 4px, transparent 4px 8px);
+  height: 2px;
+}
+.map-legend .dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--rust);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 2px;
+  background: var(--paper);
+}
+.leaflet-popup-content {
+  font-family: var(--font-body);
+  margin: 12px 14px;
+  font-size: 13px;
+}
+.leaflet-popup-content .pname {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  display: block;
+  margin-bottom: 4px;
+}
+.leaflet-popup-content .pmono {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.wp-marker {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--rust);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+.wp-marker.summit { background: var(--amber); border-color: var(--ink); }
+.wp-marker.pass { background: var(--rust); border-color: var(--paper); }
+.wp-marker.start, .wp-marker.end { width: 18px; height: 18px; background: var(--ink); border-color: var(--amber); }
+
+/* -------------------------------------------------------------------------- */
+/* Kebnekaise (dark, 2-col)                                                   */
+/* -------------------------------------------------------------------------- */
+.kebne {
+  background: var(--midnight);
+  color: var(--paper);
+  padding: clamp(72px, 10vw, 120px) 0;
+}
+.kebne-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+.kebne-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--midnight-soft);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.kebne-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.kebne-elev {
+  position: absolute;
+  left: 18px; top: 18px;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-style: italic;
+  font-weight: 350;
+  font-size: 56px;
+  letter-spacing: -0.03em;
+  color: var(--amber);
+  line-height: 1;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+.kebne-elev small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 6px;
+  color: rgba(245,240,228,0.78);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+.kebne-quote {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-style: italic;
+  font-weight: 350;
+  font-size: clamp(28px, 3.5vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  margin: 0 0 36px;
+  max-width: 22ch;
+}
+.kebne-quote .amp { color: var(--amber); }
+.kebne-points { display: flex; flex-direction: column; }
+.kebne-point {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line-dark);
+  align-items: baseline;
+}
+.kebne-point:last-child { border-bottom: 1px solid var(--line-dark); }
+.kebne-point .k {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.kebne-point .v {
+  color: rgba(245,240,228,0.88);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dates                                                                      */
+/* -------------------------------------------------------------------------- */
+.dates { padding: clamp(72px, 10vw, 120px) 0; }
+.dates-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.date-col {
+  padding: 28px 24px 30px;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+}
+.date-col:last-child { border-right: none; }
+.date-col.highlight {
+  background: var(--ink);
+  color: var(--paper);
+}
+.date-col.highlight .eyebrow { color: rgba(245,240,228,0.6); }
+.date-col h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.date-col.highlight h3 { color: var(--amber); font-style: italic; font-weight: 350; }
+.date-col .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.date-col.highlight .label { color: var(--amber); }
+
+.rating { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.rating-row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 12px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.rating-row .name { color: var(--ink-muted); }
+.date-col.highlight .rating-row .name { color: rgba(245,240,228,0.6); }
+.rating-bar { display: flex; gap: 3px; }
+.rating-bar .pip {
+  flex: 1;
+  height: 6px;
+  background: var(--line-soft);
+  border-radius: 1px;
+}
+.date-col.highlight .rating-bar .pip { background: rgba(245,240,228,0.15); }
+.rating-bar .pip.on { background: var(--rust); }
+.date-col.highlight .rating-bar .pip.on { background: var(--amber); }
+
+/* -------------------------------------------------------------------------- */
+/* Budget (dark)                                                              */
+/* -------------------------------------------------------------------------- */
+.budget {
+  background: var(--midnight);
+  color: var(--paper);
+  padding: clamp(72px, 10vw, 120px) 0;
+}
+.budget-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+.bars { display: flex; flex-direction: column; gap: 22px; }
+.bar { display: grid; grid-template-columns: 200px 1fr 110px; gap: 18px; align-items: center; }
+.bar .name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,240,228,0.78); }
+.bar .track {
+  height: 14px;
+  background: rgba(245,240,228,0.06);
+  border: 1px solid var(--line-dark);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+.bar .fill {
+  height: 100%;
+  background: var(--rust);
+  width: 0;
+  transition: width 1.4s cubic-bezier(.2,.7,.2,1);
+}
+.bar.major .fill { background: var(--amber); }
+.bar .amt {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-size: 20px;
+  font-weight: 400;
+  text-align: right;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+.bar .amt small {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245,240,228,0.6);
+  display: block;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.budget-summary {
+  background: rgba(245,240,228,0.04);
+  border: 1px solid var(--line-dark);
+  padding: 28px;
+  border-radius: 2px;
+  position: relative;
+}
+.budget-summary .eyebrow { color: var(--amber); margin-bottom: 10px; }
+.budget-summary .total {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 350;
+  font-style: italic;
+  font-size: clamp(48px, 6vw, 72px);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--amber);
+  margin: 8px 0 6px;
+}
+.budget-summary .range {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245,240,228,0.7);
+  margin-bottom: 26px;
+}
+.budget-row {
+  display: flex; justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--line-dark);
+  font-size: 13px;
+}
+.budget-row .k {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(245,240,228,0.6);
+}
+.budget-row .v { color: var(--paper); font-weight: 500; }
+.budget-margin {
+  margin-top: 22px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 350;
+  font-size: 18px;
+  color: var(--moss);
+  letter-spacing: -0.01em;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Timeline                                                                   */
+/* -------------------------------------------------------------------------- */
+.timeline { padding: clamp(72px, 10vw, 120px) 0; }
+.tl-wrap {
+  position: relative;
+  padding-left: 24px;
+}
+.tl-wrap::before {
+  content: "";
+  position: absolute;
+  left: 6px; top: 12px; bottom: 12px;
+  width: 1px;
+  background: var(--line);
+}
+.tl-item {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 28px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-soft);
+  position: relative;
+  align-items: baseline;
+}
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -24px; top: 28px;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--rust);
+}
+.tl-item.now::before { background: var(--rust); }
+.tl-item .when {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+}
+.tl-item .what {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: clamp(17px, 1.7vw, 21px);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Gear (dark)                                                                */
+/* -------------------------------------------------------------------------- */
+.gear {
+  background: var(--midnight);
+  color: var(--paper);
+  padding: clamp(72px, 10vw, 120px) 0;
+}
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 48px);
+}
+.gear-col h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-dark);
+  color: var(--paper);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.gear-col h3 .count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.gear-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-dark-soft);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(245,240,228,0.88);
+  user-select: none;
+  transition: color .2s;
+}
+.gear-item:last-child { border-bottom: none; }
+.gear-item:hover { color: var(--paper); }
+.gear-item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border: 1px solid rgba(245,240,228,0.4);
+  border-radius: 1px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  background: transparent;
+  transition: all .2s;
+}
+.gear-item input[type="checkbox"]:checked {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+.gear-item input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px; top: 0px;
+  width: 5px; height: 9px;
+  border-right: 2px solid var(--midnight);
+  border-bottom: 2px solid var(--midnight);
+  transform: rotate(45deg);
+}
+.gear-item.checked { color: rgba(245,240,228,0.42); }
+.gear-item.checked .label { text-decoration: line-through; }
+
+/* -------------------------------------------------------------------------- */
+/* Videos                                                                     */
+/* -------------------------------------------------------------------------- */
+.videos { padding: clamp(72px, 10vw, 120px) 0; background: var(--paper-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.video-card {
+  display: grid;
+  grid-template-columns: 80px 1fr 32px;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform .25s ease, border-color .25s;
+}
+.video-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--rust);
+}
+.video-card .play {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background .25s;
+}
+.video-card:hover .play { background: var(--rust); }
+.video-card .play svg { width: 14px; color: var(--paper); transform: translateX(1px); }
+.video-card .info .eyebrow { margin-bottom: 6px; }
+.video-card .info h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+.video-card .arr {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  transition: transform .25s;
+}
+.video-card:hover .arr { color: var(--rust); transform: translateX(4px); }
+
+/* -------------------------------------------------------------------------- */
+/* Resources                                                                  */
+/* -------------------------------------------------------------------------- */
+.resources { padding: clamp(72px, 10vw, 120px) 0; }
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.res-link {
+  display: grid;
+  grid-template-columns: 130px 1fr 28px;
+  gap: 18px;
+  align-items: baseline;
+  padding: 20px 24px 20px 0;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+  transition: background .2s, padding .25s;
+}
+.res-link:nth-child(2n) { border-right: none; padding-left: 24px; padding-right: 0; }
+.res-link:hover { background: var(--paper-alt); padding-right: 18px; }
+.res-link:nth-child(2n):hover { padding-left: 30px; padding-right: 0; }
+.res-link .cat {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+}
+.res-link .title {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+.res-link .arr {
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  transition: transform .2s, color .2s;
+}
+.res-link:hover .arr { color: var(--rust); transform: translate(4px, -4px); }
+
+/* -------------------------------------------------------------------------- */
+/* Footer (dark)                                                              */
+/* -------------------------------------------------------------------------- */
+.footer {
+  background: var(--midnight);
+  color: var(--paper);
+  padding: clamp(80px, 10vw, 140px) 0 40px;
+  position: relative;
+  overflow: hidden;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: end;
+}
+.footer h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 350;
+  font-style: italic;
+  font-size: clamp(80px, 12vw, 168px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  margin: 0 0 18px;
+  color: var(--paper);
+}
+.footer h2 .dot { color: var(--amber); font-style: normal; }
+.footer .lede {
+  margin: 24px 0 0;
+  max-width: 38ch;
+  color: rgba(245,240,228,0.78);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.footer .lede b { color: var(--amber); font-weight: 500; }
+.footer .quote {
+  border-top: 1px solid var(--line-dark);
+  padding-top: 24px;
+  margin: 0;
+}
+.footer .quote p {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-style: italic;
+  font-weight: 350;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: rgba(245,240,228,0.95);
+  margin: 0 0 18px;
+}
+.footer .quote cite {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.footer-credits {
+  margin-top: 80px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,240,228,0.45);
+  flex-wrap: wrap;
+}
+
+.footer .topo-foot {
+  position: absolute;
+  left: -60px; bottom: -60px;
+  width: 480px;
+  opacity: 0.06;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Scroll-in animation                                                        */
+/* -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--d, 0s);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tweaks panel                                                               */
+/* -------------------------------------------------------------------------- */
+#tweaks-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1000;
+  width: 280px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 0 24px 48px -16px rgba(20,23,28,0.45);
+  padding: 18px;
+  font-family: var(--font-body);
+  display: none;
+}
+#tweaks-panel.open { display: block; }
+#tweaks-panel header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+#tweaks-panel header .ttl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+#tweaks-panel header button {
+  background: none; border: none; cursor: pointer;
+  font-family: var(--font-mono); font-size: 14px;
+  color: var(--ink-muted);
+}
+.tw-section { margin-bottom: 14px; }
+.tw-section:last-child { margin-bottom: 0; }
+.tw-section > label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+.tw-radio { display: flex; gap: 4px; }
+.tw-radio button {
+  flex: 1;
+  padding: 8px 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 1px;
+  color: var(--ink-soft);
+  transition: all .15s;
+}
+.tw-radio button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tw-radio button:hover:not(.on) { border-color: var(--rust); color: var(--rust); }
+.tw-slider { display: flex; align-items: center; gap: 10px; }
+.tw-slider input { flex: 1; }
+.tw-slider .val {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--ink-muted); width: 36px; text-align: right;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Responsive                                                                 */
+/* -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .topstrip nav { display: none; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .hero-stats .stat:nth-child(2) { border-right: none; padding-right: 0; }
+  .hero-stats .stat:nth-child(odd):not(:first-child),
+  .hero-stats .stat:nth-child(2) { border-top: 1px solid var(--line-soft); }
+  .hero-stats .stat:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+  .tldr-grid { grid-template-columns: 1fr; }
+  .tldr-card { border-right: none; border-bottom: 1px solid var(--line); padding: 24px 0 !important; }
+  .tldr-card:last-child { border-bottom: none; }
+  .day { grid-template-columns: 1fr; gap: 18px; }
+  .day-num { font-size: 64px; }
+  .kebne-grid { grid-template-columns: 1fr; }
+  .dates-grid { grid-template-columns: 1fr 1fr; }
+  .date-col:nth-child(2) { border-right: none; }
+  .date-col:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .budget-grid { grid-template-columns: 1fr; }
+  .bar { grid-template-columns: 140px 1fr 90px; }
+  .gear-grid { grid-template-columns: 1fr; }
+  .video-grid, .res-grid { grid-template-columns: 1fr; }
+  .res-link, .res-link:nth-child(2n) { border-right: none; padding-left: 0 !important; padding-right: 0 !important; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .hero-label { gap: 10px 16px; font-size: 10px; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .hero-stats .stat { padding-right: 16px; padding-left: 0; }
+  .dates-grid { grid-template-columns: 1fr; }
+  .date-col { border-right: none; border-bottom: 1px solid var(--line); }
+  .bar { grid-template-columns: 100px 1fr 70px; gap: 10px; }
+  .bar .name { font-size: 9.5px; letter-spacing: 0.1em; }
+  .tl-item { grid-template-columns: 1fr; gap: 4px; }
+  .tl-item .when { font-size: 10px; }
+  #tweaks-panel { right: 8px; bottom: 8px; width: calc(100vw - 16px); max-width: 320px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====================================================================== -->
+<!-- Top strip                                                               -->
+<!-- ====================================================================== -->
+<div class="topstrip">
+  <div class="topstrip-inner">
+    <div class="mono"><span class="dot"></span>FIELD JOURNAL · NO.01 · KUNGSLEDEN 2026</div>
+    <nav>
+      <a href="#itinerary">Itinerary</a>
+      <a href="#map">Map</a>
+      <a href="#kebne">Kebnekaise</a>
+      <a href="#budget">Budget</a>
+      <a href="#gear">Gear</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- Hero                                                                    -->
+<!-- ====================================================================== -->
+<section class="hero" data-screen-label="01 Hero">
+  <svg class="topo topo-hero" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="0.6" style="color: var(--rust);">
+    <g opacity="0.7">
+      <path d="M -40 300 C 80 240, 200 360, 320 280 S 560 320, 640 240"/>
+      <path d="M -40 340 C 100 280, 220 400, 340 320 S 560 360, 640 280"/>
+      <path d="M -40 380 C 120 320, 240 440, 360 360 S 560 400, 640 320"/>
+      <path d="M -40 420 C 140 360, 260 480, 380 400 S 560 440, 640 360"/>
+      <path d="M -40 260 C 60 200, 180 320, 300 240 S 560 280, 640 200"/>
+      <path d="M -40 220 C 40 160, 160 280, 280 200 S 560 240, 640 160"/>
+      <ellipse cx="320" cy="320" rx="60" ry="36" />
+      <ellipse cx="320" cy="320" rx="100" ry="60" />
+      <ellipse cx="320" cy="320" rx="148" ry="92" />
+    </g>
+  </svg>
+
+  <div class="container">
+    <div class="hero-label mono reveal">
+      <span>Field Journal</span>
+      <span>No. 01</span>
+      <span>2026 · Sommaren</span>
+      <span>68°21′N</span>
+      <span>Sverige</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1 class="reveal">
+          King's<br/>Trail<em>.</em>
+          <span class="zh">國王小徑</span>
+        </h1>
+        <p class="hero-sub reveal" style="--d:.1s">
+          <b>North Section · 北段</b> — 由 Abisko 行去 Nikkaluokta,四日穿越極圈,
+          過 Tjäktja 山口,落腳 Kebnekaise 嘅腳下。
+        </p>
+      </div>
+
+      <div class="hero-right reveal" style="--d:.15s">
+        <div class="hero-photo">
+          <img loading="eager" decoding="async"
+               src="https://images.unsplash.com/photo-1605804838675-5b0f6fd68b72?w=1400&q=75&auto=format&fit=crop"
+               alt="Abisko national park, northern Sweden" />
+          <div class="photo-credit">CARSTEN CARLSSON · UNSPLASH</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats reveal" style="--d:.25s">
+      <div class="stat"><div class="num">113</div><div class="lbl">Kilometres</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">Days · 日</div></div>
+      <div class="stat"><div class="num">5</div><div class="lbl">Mountain Huts</div></div>
+      <div class="stat"><div class="num">2,097</div><div class="lbl">m · Kebnekaise</div></div>
+    </div>
+
+    <div class="hero-credit reveal" style="--d:.35s">
+      <span>吳祖言 · NG CHO YIN</span>
+      <span>Planned for June 2026</span>
+      <span>HK / Tokyo Departure</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- TL;DR                                                                   -->
+<!-- ====================================================================== -->
+<section class="tldr" data-screen-label="02 TLDR">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">§ 01</span>
+      <span class="rule"></span>
+      <span class="mono">TL;DR · 三句講晒</span>
+    </div>
+    <div class="tldr-grid">
+      <article class="tldr-card reveal">
+        <span class="tag">Date</span>
+        <h3>2026 年 6 月 22–25 日<br/>起步最穩</h3>
+        <p>STF 山屋 6 月 18 日先開齊,Kebnekaise 6 月 12 日開。避開 7 月蚊潮 + Fjällräven Classic (8 月 6–14 日)。</p>
+      </article>
+      <article class="tldr-card reveal" style="--d:.1s">
+        <span class="tag">Route</span>
+        <h3>每日 26–35 km<br/>9–11 鐘</h3>
+        <p>Day 1 同 Day 2 過 Tjäktja Pass 最辛苦。建議實際請 6 日假留 buffer。</p>
+      </article>
+      <article class="tldr-card reveal" style="--d:.2s">
+        <span class="tag">Budget</span>
+        <h3>實際支出<br/>HKD 24,000–30,000</h3>
+        <p>HKD 50,000 算中等鬆動。剩位可升級住 Kebnekaise 私人房 + Kebnekaise 南峰跟團 (STF 會員價 2,000 SEK 起)。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Itinerary                                                               -->
+<!-- ====================================================================== -->
+<section class="itinerary dark" id="itinerary" data-screen-label="03 Itinerary">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">§ 02</span>
+      <span class="rule"></span>
+      <span class="mono">Daily · 逐日</span>
+    </div>
+    <h2 class="display reveal" style="font-size:clamp(40px,6vw,84px); margin:0 0 48px; color:var(--paper);">
+      逐日 <em>Itinerary</em>
+    </h2>
+
+    <article class="day reveal">
+      <div class="day-num">01</div>
+      <div class="day-body">
+        <h3>Abisko → Alesjaure</h3>
+        <div class="day-route">
+          ABISKO TURISTSTATION <span class="arrow">→</span> ABISKOJAURE <span class="arrow">→</span> ALESJAURE
+        </div>
+        <p class="day-desc">由 Abisko National Park 樺木林出發,沿 Abiskojåkka 河上行。前 15 km 易,Abiskojaure 後上 Kieronbacken 斜坡過 tree line。Alesjaure 有 sauna + lakeside。</p>
+        <div class="day-warn">
+          <span class="mono">⚡ NOTE</span>
+          <span>可搭 Alesjaure boat shuttle (500 SEK) 慳尾段 6 km。</span>
+        </div>
+      </div>
+      <div class="day-stats">
+        <div class="cell"><div class="k">Distance</div><div class="v">30–36 km</div></div>
+        <div class="cell"><div class="k">Time</div><div class="v">9–11 h</div></div>
+        <div class="cell"><div class="k">Difficulty</div><div class="v med">Medium+</div></div>
+        <div class="cell"><div class="k">Hut</div><div class="v">STF Alesjaure</div></div>
+      </div>
+    </article>
+
+    <article class="day reveal">
+      <div class="day-num">02</div>
+      <div class="day-body">
+        <h3>Alesjaure → Sälka</h3>
+        <div class="day-route">
+          ALESJAURE <span class="arrow">→</span> TJÄKTJA <span class="arrow">→</span> TJÄKTJA PASS 1,150m <span class="arrow">→</span> SÄLKA
+        </div>
+        <p class="day-desc">全程最高潮、技術上最辛苦。過 Kungsleden 最高點 Tjäktja Pass (1,150 m)。6 月底有殘雪。</p>
+        <div class="day-warn">
+          <span class="mono">⚠ WARN</span>
+          <span>起霧能見度可跌至 10 m。要 GPS + 紙地圖 backup。</span>
+        </div>
+      </div>
+      <div class="day-stats">
+        <div class="cell"><div class="k">Distance</div><div class="v">26 km</div></div>
+        <div class="cell"><div class="k">Time</div><div class="v">9–10 h</div></div>
+        <div class="cell"><div class="k">Difficulty</div><div class="v hard">Hardest</div></div>
+        <div class="cell"><div class="k">Hut</div><div class="v">STF Sälka</div></div>
+      </div>
+    </article>
+
+    <article class="day reveal">
+      <div class="day-num">03</div>
+      <div class="day-body">
+        <h3>Sälka → Kebnekaise</h3>
+        <div class="day-route">
+          SÄLKA <span class="arrow">→</span> SINGI <span class="arrow">→</span> LADTJOVAGGE <span class="arrow">→</span> KEBNEKAISE FJÄLLSTATION
+        </div>
+        <p class="day-desc">Singi 之後離開 Kungsleden 主線,轉東入 Ladtjovagge 山谷直奔 Kebnekaise。Mountain Station 有 sauna + 餐廳 + 淋浴。</p>
+        <div class="day-warn">
+          <span class="mono">⚡ NOTE</span>
+          <span>攻頂前一晚 8 pm 強制 briefing (if 跟團)。</span>
+        </div>
+      </div>
+      <div class="day-stats">
+        <div class="cell"><div class="k">Distance</div><div class="v">26 km</div></div>
+        <div class="cell"><div class="k">Time</div><div class="v">8–9 h</div></div>
+        <div class="cell"><div class="k">Difficulty</div><div class="v med">Medium</div></div>
+        <div class="cell"><div class="k">Station</div><div class="v">STF Kebnekaise</div></div>
+      </div>
+    </article>
+
+    <article class="day reveal">
+      <div class="day-num">04</div>
+      <div class="day-body">
+        <h3>Kebnekaise → Nikkaluokta</h3>
+        <div class="day-route">
+          KEBNEKAISE <span class="arrow">→</span> LÁDDJUJÁVRI <span class="arrow">→</span> NIKKALUOKTA <span class="arrow">→</span> KIRUNA
+        </div>
+        <p class="day-desc">沿 Dag Hammarskjöld 步道 19 km 下降。湖中段可搭 boat shuttle 慳 5–6 km。</p>
+        <div class="day-warn">
+          <span class="mono">🚌 BUS</span>
+          <span>中午 11:55 尾班巴士。早起!</span>
+        </div>
+      </div>
+      <div class="day-stats">
+        <div class="cell"><div class="k">Distance</div><div class="v">19 km</div></div>
+        <div class="cell"><div class="k">Time</div><div class="v">5–7 h</div></div>
+        <div class="cell"><div class="k">Difficulty</div><div class="v easy">Easy</div></div>
+        <div class="cell"><div class="k">End</div><div class="v">Kiruna</div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Map                                                                     -->
+<!-- ====================================================================== -->
+<section class="mapsec" id="map-sec" data-screen-label="04 Map">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">§ 03</span>
+      <span class="rule"></span>
+      <span class="mono">Topographic · 地圖</span>
+    </div>
+    <h2 class="display reveal" style="font-size:clamp(36px,5vw,68px); margin:0 0 36px;">
+      互動 <em>Map</em>
+    </h2>
+    <div class="map-wrap reveal">
+      <div id="map" aria-label="Kungsleden route map"></div>
+      <div class="map-legend">
+        <div><span class="swatch rust"></span>Kungsleden 主線</div>
+        <div><span class="swatch summit"></span>Kebnekaise summit detour</div>
+        <div><span class="dot"></span>STF 山屋 · waypoint</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Kebnekaise                                                              -->
+<!-- ====================================================================== -->
+<section class="kebne dark" id="kebne" data-screen-label="05 Kebnekaise">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">§ 04</span>
+      <span class="rule"></span>
+      <span class="mono">Side Quest · 2,097 m</span>
+    </div>
+    <div class="kebne-grid">
+      <div class="kebne-photo reveal">
+        <img loading="lazy" decoding="async"
+             src="https://images.unsplash.com/photo-1576253689648-7fdcbd464dff?w=1400&q=75&auto=format&fit=crop"
+             alt="Kebnekaise summit at sunset" />
+        <div class="kebne-elev">
+          2,097<small>M · KEBNEKAISE</small>
+        </div>
+        <div class="photo-credit">ANNA KUBIAK · UNSPLASH</div>
+      </div>
+
+      <div>
+        <h2 class="display" style="font-size:clamp(40px,5vw,72px); margin:0 0 28px; color:var(--paper);">
+          Kebnekaise<em>.</em><br/>
+          <span style="color: var(--amber); font-style: italic; font-weight: 350; font-size: 0.55em; letter-spacing: 0.04em; line-height:1.4;">衝唔衝?</span>
+        </h2>
+        <p class="kebne-quote reveal">「值得搞,但要加 <span class="amp">1–2 日</span> + 等天氣。」</p>
+
+        <div class="kebne-points reveal">
+          <div class="kebne-point">
+            <div class="k">Route</div>
+            <div class="v">2026 年全季走<b style="color:var(--amber);font-weight:600;">西路</b>。東路因 2024 季尾多次 rockfall 取消跟團。</div>
+          </div>
+          <div class="kebne-point">
+            <div class="k">Cost</div>
+            <div class="v">STF 跟團會員價 <b style="color:var(--amber);font-weight:600;">2,000 SEK</b> 起 · 私人 guide 11,540 SEK 起。</div>
+          </div>
+          <div class="kebne-point">
+            <div class="k">Time</div>
+            <div class="v">加 1 日攻頂 + 1 日 buffer = 行程變 <b style="color:var(--amber);font-weight:600;">5–6 日</b>。</div>
+          </div>
+          <div class="kebne-point">
+            <div class="k">Verdict</div>
+            <div class="v">你第一次上 + 6 月底冰雪混合 → <em style="color:var(--amber);">跟團 +++</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Dates                                                                   -->
+<!-- ====================================================================== -->
+<section class="dates" data-screen-label="06 Dates">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">§ 05</span>
+      <span class="rule"></span>
+      <span class="mono">Timing · 時機</span>
+    </div>
+    <h2 class="display reveal" style="font-size:clamp(36px,5vw,68px); margin:0 0 36px;">
+      幾時去 <em>最啱</em>?
+    </h2>
+
+    <div class="dates-grid reveal" id="dates-grid">
+      <!-- columns built by JS for cleaner pip rendering -->
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Budget                                                                  -->
+<!-- ====================================================================== -->
+<section class="budget dark" id="budget" data-screen-label="07 Budget">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">§ 06</span>
+      <span class="rule"></span>
+      <span class="mono">Spend · 預算</span>
+    </div>
+    <h2 class="display reveal" style="font-size:clamp(40px,5.5vw,72px); margin:0 0 48px; color:var(--paper);">
+      預算 <em>Breakdown</em>
+    </h2>
+
+    <div class="budget-grid">
+      <div class="bars reveal" id="bars"></div>
+
+      <aside class="budget-summary reveal">
+        <div class="eyebrow">Total · 總額</div>
+        <div class="total">26.9k</div>
+        <div class="range">HKD · 24,000–30,000 range</div>
+
+        <div class="budget-row"><span class="k">Your budget</span><span class="v">HKD 50,000</span></div>
+        <div class="budget-row"><span class="k">Forecast</span><span class="v">HKD 26,920</span></div>
+        <div class="budget-row"><span class="k">Headroom</span><span class="v">HKD 23,080</span></div>
+
+        <div class="budget-margin italic">~ 46% comfort margin</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Timeline                                                                -->
+<!-- ====================================================================== -->
+<section class="timeline" data-screen-label="08 Timeline">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">§ 07</span>
+      <span class="rule"></span>
+      <span class="mono">Checklist · 進度</span>
+    </div>
+    <h2 class="display reveal" style="font-size:clamp(36px,5vw,68px); margin:0 0 36px;">
+      幾時 <em>book 乜</em>?
+    </h2>
+
+    <div class="tl-wrap reveal">
+      <div class="tl-item now"><span class="when">本週</span><span class="what">訂機票 + 加入 STF Youth Member (195 SEK)</span></div>
+      <div class="tl-item"><span class="when">5月19前</span><span class="what">訂 SJ 火車票拎 15% 暑期會員折扣</span></div>
+      <div class="tl-item"><span class="when">5月下旬</span><span class="what">STF 山屋 + Kebnekaise 預訂</span></div>
+      <div class="tl-item"><span class="when">5月下旬</span><span class="what">Kebnekaise 南峰跟團 (2,000 SEK)</span></div>
+      <div class="tl-item"><span class="when">6月初</span><span class="what">Kiruna 酒店 + Nikkaluoktaexpressen 巴士</span></div>
+      <div class="tl-item"><span class="when">6月初</span><span class="what">旅遊保險 (要包山地救援 + 直升機)</span></div>
+      <div class="tl-item"><span class="when">6月中</span><span class="what">Tokyo 入齊裝備 (絲 liner、頭網、DEET、眼罩)</span></div>
+      <div class="tl-item"><span class="when">6月21日</span><span class="what">Kiruna → Abisko 出發 Day 0</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Gear                                                                    -->
+<!-- ====================================================================== -->
+<section class="gear dark" id="gear" data-screen-label="09 Gear">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">§ 08</span>
+      <span class="rule"></span>
+      <span class="mono">Pack List · 裝備</span>
+    </div>
+    <h2 class="display reveal" style="font-size:clamp(40px,5.5vw,72px); margin:0 0 48px; color:var(--paper);">
+      裝備 <em>清單</em>
+    </h2>
+
+    <div class="gear-grid" id="gear-grid"></div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Videos                                                                  -->
+<!-- ====================================================================== -->
+<section class="videos" data-screen-label="10 Videos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">§ 09</span>
+      <span class="rule"></span>
+      <span class="mono">Research · 睇片</span>
+    </div>
+    <h2 class="display reveal" style="font-size:clamp(36px,5vw,68px); margin:0 0 36px;">
+      睇片 <em>研究</em>
+    </h2>
+
+    <div class="video-grid reveal" id="video-grid"></div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Resources                                                               -->
+<!-- ====================================================================== -->
+<section class="resources" data-screen-label="11 Resources">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">§ 10</span>
+      <span class="rule"></span>
+      <span class="mono">Links · 參考</span>
+    </div>
+    <h2 class="display reveal" style="font-size:clamp(36px,5vw,68px); margin:0 0 36px;">
+      參考 <em>連結</em>
+    </h2>
+
+    <div class="res-grid reveal" id="res-grid"></div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Footer                                                                  -->
+<!-- ====================================================================== -->
+<footer class="footer dark" data-screen-label="12 Footer">
+  <svg class="topo topo-foot" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="0.8" style="color: var(--amber);">
+    <g>
+      <ellipse cx="300" cy="300" rx="40" ry="24" />
+      <ellipse cx="300" cy="300" rx="80" ry="48" />
+      <ellipse cx="300" cy="300" rx="130" ry="80" />
+      <ellipse cx="300" cy="300" rx="190" ry="120" />
+      <ellipse cx="300" cy="300" rx="260" ry="170" />
+    </g>
+  </svg>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="reveal">
+        <h2>God<br/>tur<span class="dot">.</span></h2>
+        <p class="lede">
+          <b>瑞典文「祝你旅途愉快」</b>。呢個 trip 你做得到。6 月底嘅永晝、Tjäktja 山口嘅殘雪、STF 山屋嘅 sauna —— 全世界少數體驗。
+        </p>
+      </div>
+      <blockquote class="quote reveal">
+        <p>「Kungsleden 嘅 vibe 唔係喺峰頂,而係喺山屋食 muesli 嗰陣,望住窗外面個 Lapporten,然後諗住:啊,我真係喺呢度。」</p>
+        <cite>— Field Notes · 2026</cite>
+      </blockquote>
+    </div>
+
+    <div class="footer-credits">
+      <span>2026 · FIELD JOURNAL NO. 01</span>
+      <span>NG CHO YIN · 吳祖言</span>
+      <span>68°21′N · 18°47′E</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ====================================================================== -->
+<!-- Tweaks panel                                                            -->
+<!-- ====================================================================== -->
+<div id="tweaks-panel" role="dialog" aria-label="Tweaks">
+  <header>
+    <div class="ttl">⚑ Tweaks</div>
+    <button id="tw-close" aria-label="Close tweaks">✕</button>
+  </header>
+
+  <div class="tw-section">
+    <label>Accent · 強調色</label>
+    <div class="tw-radio" data-key="accent">
+      <button data-val="rust">Rust</button>
+      <button data-val="amber">Amber</button>
+      <button data-val="moss">Moss</button>
+      <button data-val="ice">Ice</button>
+    </div>
+  </div>
+
+  <div class="tw-section">
+    <label>Display Font · 標題字</label>
+    <div class="tw-radio" data-key="display">
+      <button data-val="fraunces">Fraunces</button>
+      <button data-val="cormorant">Cormorant</button>
+      <button data-val="instrument">Instrument</button>
+    </div>
+  </div>
+
+  <div class="tw-section">
+    <label>Grain · 紙紋</label>
+    <div class="tw-slider">
+      <input type="range" id="tw-grain" min="0" max="0.3" step="0.01" />
+      <div class="val" id="tw-grain-val">0.12</div>
+    </div>
+  </div>
+
+  <div class="tw-section">
+    <label>Paper · 底色</label>
+    <div class="tw-radio" data-key="paper">
+      <button data-val="warm">Warm</button>
+      <button data-val="cool">Cool</button>
+      <button data-val="bone">Bone</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- Scripts                                                                 -->
+<!-- ====================================================================== -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<script>
+/* ========================================================================== */
+/* Data                                                                       */
+/* ========================================================================== */
+const WAYPOINTS = [
+  {name:"Abisko Turiststation", coords:[68.3501,18.7791], type:"start", note:"出發點 · STF Abisko"},
+  {name:"Abiskojaure", coords:[68.2342,18.6391], type:"hut", note:"Day 1 中段 · STF Hut"},
+  {name:"Alesjaure", coords:[68.1117,18.4767], type:"hut", note:"Day 1 終點 · Sauna + lakeside"},
+  {name:"Tjäktja", coords:[68.0033,18.5547], type:"hut", note:"Day 2 補給"},
+  {name:"Tjäktja Pass 1,150m", coords:[67.9650,18.5680], type:"pass", note:"Kungsleden 最高點 · 殘雪"},
+  {name:"Sälka", coords:[67.9217,18.6122], type:"hut", note:"Day 2 終點"},
+  {name:"Singi", coords:[67.8631,18.7619], type:"hut", note:"離開 Kungsleden 主線"},
+  {name:"Kebnekaise Fjällstation", coords:[67.9039,18.6617], type:"station", note:"Day 3 終點 · sauna + 餐廳"},
+  {name:"Kebnekaise Summit 2,097m", coords:[67.9036,18.5101], type:"summit", note:"瑞典最高峰 (Side quest)"},
+  {name:"Nikkaluokta", coords:[67.8500,19.0167], type:"end", note:"Day 4 終點 · 巴士回 Kiruna"},
+];
+const ROUTE_INDICES = [0,1,2,3,4,5,6,7,9];
+const SUMMIT_INDICES = [7,8];
+
+const DATES = [
+  {period:"6月上旬", label:"Too Early", ratings:{huts:1, snow:1, mosquito:4, crowds:4}},
+  {period:"★ 6月22–28日", label:"Sweet Spot", highlighted:true, ratings:{huts:4, snow:3, mosquito:3, crowds:4}},
+  {period:"7月初–中", label:"Peak Season", ratings:{huts:4, snow:4, mosquito:2, crowds:2}},
+  {period:"8月", label:"Avoid", ratings:{huts:4, snow:4, mosquito:1, crowds:1}},
+];
+const RATING_KEYS = [
+  {k:"huts", l:"Huts"},
+  {k:"snow", l:"Snow"},
+  {k:"mosquito", l:"Mosq."},
+  {k:"crowds", l:"Quiet"},
+];
+
+const BARS = [
+  {name:"Flights · 機票", amt:12000, max:14000, major:true},
+  {name:"Stay · 住宿", amt:5740, max:14000},
+  {name:"Transport · 交通", amt:880, max:14000},
+  {name:"Food · 食物", amt:2600, max:14000},
+  {name:"Kebnekaise", amt:1900, max:14000},
+  {name:"Insurance + 雜", amt:3800, max:14000},
+];
+
+const GEAR = [
+  {title:"必帶 Critical", items:[
+    "絲質 sleeping liner","睡袋 (comfort -5°C)","頭網 + DEET 100 ml ×2",
+    "防水大褸 (GORE-TEX 3L)","防水褲","行山鞋 + 拖鞋","登山杖","眼罩(永晝必備)"
+  ]},
+  {title:"裝備 + 電子 Equipment", items:[
+    "行動電源 (20,000 mAh)","頭燈","太陽眼鏡(雪盲)","高度防曬",
+    "暖帽 + 手套","Garmin inReach / SPOT","紙地圖 Calazo 1:50k","急救包"
+  ]},
+  {title:"文件 + 現金 Admin", items:[
+    "護照(6 個月以上有效)","STF 電子會員卡","山屋 booking confirmation",
+    "旅遊保險文件","Wise / Revolut 卡","SEK 現金 ~500","瑞典 SIM","緊急聯絡卡"
+  ]},
+];
+
+const VIDEOS = [
+  {tag:"Trail Vlog", title:"Kungsleden Abisko → Nikkaluokta · Trail Vlogs", q:"Kungsleden Abisko Nikkaluokta trail vlog"},
+  {tag:"Summit POV", title:"Kebnekaise Summit · Western Route POV", q:"Kebnekaise summit western route POV"},
+  {tag:"Hut Life", title:"STF Mountain Hut Life · 山屋實況", q:"STF mountain hut Kungsleden"},
+  {tag:"June Conditions", title:"Tjäktja Pass in June · Conditions Report", q:"Tjäktja Pass June Kungsleden snow"},
+];
+
+const LINKS = [
+  {cat:"Official 必開", title:"Swedish Tourist Association (STF)", url:"https://www.swedishtouristassociation.com/"},
+  {cat:"Trail Guide", title:"STF Signature Trail · Abisko 北段", url:"https://www.swedishtouristassociation.com/trails/signature-trail-kungsleden-abisko/"},
+  {cat:"Kebnekaise", title:"南峰 Guided Tour · 2026", url:"https://www.swedishtouristassociation.com/activities/kebnekaise-guided-tour-south-summit/"},
+  {cat:"Climbing Info", title:"Climbing Kebnekaise · 西路指南", url:"https://www.swedishtouristassociation.com/guides/climbing-kebnekaise/"},
+  {cat:"Transport", title:"Nikkaluoktaexpressen · 巴士", url:"https://nikkaluoktaexpressen.se/"},
+  {cat:"Transport", title:"SJ · 瑞典國鐵", url:"https://www.sj.se/en"},
+  {cat:"Community", title:"AllTrails · 80+ Reviews", url:"https://www.alltrails.com/trail/sweden/norrbotten/kungsleden-abisko-nikkaluokta"},
+  {cat:"Personal Blog", title:"Aaron Teoh · 亞洲視角 guide", url:"https://aaronteoh.com/kungsleden-information/"},
+  {cat:"Detailed Guide", title:"Do The North · King's Trail Guide", url:"https://www.dothenorth.com/guides-and-articles/guides/the-kings-trail"},
+  {cat:"Trip Report", title:"Into The Hike · Kvikkjokk → Abisko", url:"https://intothehike.com/kungsleden-kvikkjokk-to-abisko/"},
+  {cat:"Reddit", title:"r/Ultralight · Kungsleden 討論", url:"https://www.reddit.com/r/Ultralight/search/?q=kungsleden"},
+  {cat:"Mountain Station", title:"Kebnekaise Mountain Station", url:"https://www.kebnekaise.nu/"},
+];
+
+/* ========================================================================== */
+/* Renderers                                                                  */
+/* ========================================================================== */
+
+// Dates
+(function renderDates() {
+  const root = document.getElementById("dates-grid");
+  DATES.forEach((c, i) => {
+    const col = document.createElement("div");
+    col.className = "date-col" + (c.highlighted ? " highlight" : "");
+    col.style.setProperty("--d", (i * 0.06) + "s");
+    col.classList.add("reveal");
+    col.innerHTML = `
+      <div class="label">${c.label}</div>
+      <h3>${c.period}</h3>
+      <div class="rating">
+        ${RATING_KEYS.map(rk => `
+          <div class="rating-row">
+            <div class="name">${rk.l}</div>
+            <div class="rating-bar">
+              ${[1,2,3,4].map(n => `<div class="pip ${n<=c.ratings[rk.k]?"on":""}"></div>`).join("")}
+            </div>
+          </div>`).join("")}
+      </div>
+    `;
+    root.appendChild(col);
+  });
+})();
+
+// Bars
+(function renderBars() {
+  const root = document.getElementById("bars");
+  BARS.forEach((b, i) => {
+    const pct = (b.amt / b.max * 100).toFixed(1);
+    const row = document.createElement("div");
+    row.className = "bar" + (b.major ? " major" : "");
+    row.dataset.pct = pct;
+    row.innerHTML = `
+      <div class="name">${b.name}</div>
+      <div class="track"><div class="fill"></div></div>
+      <div class="amt">${b.amt.toLocaleString()}<small>HKD</small></div>
+    `;
+    root.appendChild(row);
+  });
+})();
+
+// Gear
+(function renderGear() {
+  const root = document.getElementById("gear-grid");
+  GEAR.forEach((col, ci) => {
+    const wrap = document.createElement("div");
+    wrap.className = "gear-col reveal";
+    wrap.style.setProperty("--d", (ci * 0.08) + "s");
+    wrap.innerHTML = `
+      <h3>${col.title}<span class="count" data-col="${ci}">0/${col.items.length}</span></h3>
+      ${col.items.map((it, ii) => {
+        const id = `gear-${ci}-${ii}`;
+        return `<label class="gear-item" for="${id}">
+          <input type="checkbox" id="${id}" data-col="${ci}" data-key="${id}" />
+          <span class="label">${it}</span>
+        </label>`;
+      }).join("")}
+    `;
+    root.appendChild(wrap);
+  });
+
+  // Hydrate from localStorage
+  const stored = JSON.parse(localStorage.getItem("kungsleden-gear") || "{}");
+  document.querySelectorAll("#gear-grid input[type=checkbox]").forEach(cb => {
+    if (stored[cb.dataset.key]) {
+      cb.checked = true;
+      cb.closest(".gear-item").classList.add("checked");
+    }
+    cb.addEventListener("change", () => {
+      stored[cb.dataset.key] = cb.checked;
+      localStorage.setItem("kungsleden-gear", JSON.stringify(stored));
+      cb.closest(".gear-item").classList.toggle("checked", cb.checked);
+      updateGearCounts();
+    });
+  });
+  updateGearCounts();
+
+  function updateGearCounts() {
+    GEAR.forEach((col, ci) => {
+      const total = col.items.length;
+      const done = [...document.querySelectorAll(`#gear-grid input[data-col="${ci}"]:checked`)].length;
+      const el = document.querySelector(`.gear-col:nth-child(${ci+1}) .count`);
+      if (el) el.textContent = `${done}/${total}`;
+    });
+  }
+})();
+
+// Videos
+(function renderVideos() {
+  const root = document.getElementById("video-grid");
+  VIDEOS.forEach((v, i) => {
+    const a = document.createElement("a");
+    a.className = "video-card reveal";
+    a.style.setProperty("--d", (i * 0.05) + "s");
+    a.target = "_blank"; a.rel = "noopener";
+    a.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(v.q)}`;
+    a.innerHTML = `
+      <div class="play"><svg viewBox="0 0 12 14" fill="currentColor"><polygon points="0,0 12,7 0,14"/></svg></div>
+      <div class="info">
+        <div class="eyebrow">${v.tag}</div>
+        <h4>${v.title}</h4>
+      </div>
+      <div class="arr">↗</div>
+    `;
+    root.appendChild(a);
+  });
+})();
+
+// Resources
+(function renderLinks() {
+  const root = document.getElementById("res-grid");
+  LINKS.forEach((l, i) => {
+    const a = document.createElement("a");
+    a.className = "res-link reveal";
+    a.style.setProperty("--d", (i * 0.025) + "s");
+    a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = `
+      <div class="cat">${l.cat}</div>
+      <div class="title">${l.title}</div>
+      <div class="arr">↗</div>
+    `;
+    root.appendChild(a);
+  });
+})();
+
+/* ========================================================================== */
+/* Map                                                                        */
+/* ========================================================================== */
+(function initMap() {
+  const map = L.map("map", {
+    center: [68.05, 18.65],
+    zoom: 10,
+    scrollWheelZoom: false,
+    zoomControl: true,
+    attributionControl: true,
+  });
+
+  L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+    maxZoom: 17,
+    attribution: 'Map data: © <a href="https://www.openstreetmap.org/copyright">OSM</a>, SRTM | Style: © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
+  }).addTo(map);
+
+  // Route line
+  const routeCoords = ROUTE_INDICES.map(i => WAYPOINTS[i].coords);
+  L.polyline(routeCoords, {
+    color: getComputedStyle(document.documentElement).getPropertyValue("--rust").trim() || "#A6502E",
+    weight: 3.5,
+    opacity: 0.95,
+    dashArray: "8 6",
+    lineCap: "round",
+  }).addTo(map);
+
+  // Summit detour
+  const summitCoords = SUMMIT_INDICES.map(i => WAYPOINTS[i].coords);
+  L.polyline(summitCoords, {
+    color: getComputedStyle(document.documentElement).getPropertyValue("--amber").trim() || "#E89F3B",
+    weight: 3,
+    opacity: 0.9,
+    dashArray: "3 5",
+  }).addTo(map);
+
+  // Markers
+  WAYPOINTS.forEach((wp, i) => {
+    const icon = L.divIcon({
+      className: "",
+      html: `<div class="wp-marker ${wp.type}"></div>`,
+      iconSize: [14,14],
+      iconAnchor: [7,7],
+    });
+    const m = L.marker(wp.coords, { icon }).addTo(map);
+    m.bindPopup(`
+      <span class="pname">${wp.name}</span>
+      <div class="pmono">${wp.coords[0].toFixed(4)}°N · ${wp.coords[1].toFixed(4)}°E</div>
+      <div style="margin-top:6px;color:#5B5E66;">${wp.note}</div>
+    `);
+  });
+
+  map.fitBounds(L.latLngBounds(WAYPOINTS.map(w => w.coords)).pad(0.18));
+})();
+
+/* ========================================================================== */
+/* Scroll reveal + bar animation                                              */
+/* ========================================================================== */
+(function reveal() {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "-10% 0px -8% 0px" });
+
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Budget bars
+  const bio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll(".bar").forEach((b, i) => {
+          setTimeout(() => {
+            b.querySelector(".fill").style.width = b.dataset.pct + "%";
+          }, i * 120);
+        });
+        bio.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  bio.observe(document.getElementById("bars"));
+})();
+
+/* ========================================================================== */
+/* Tweaks                                                                     */
+/* ========================================================================== */
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "rust",
+  "display": "fraunces",
+  "paper": "warm",
+  "grain": 0.12
+}/*EDITMODE-END*/;
+
+const ACCENTS = {
+  rust:  "#A6502E",
+  amber: "#E89F3B",
+  moss:  "#5C6B4A",
+  ice:   "#6B8FA3",
+};
+const DISPLAY_FONTS = {
+  fraunces:   '"Fraunces", "Songti TC", "Noto Serif TC", serif',
+  cormorant:  '"Cormorant Garamond", "Fraunces", "Songti TC", serif',
+  instrument: '"Instrument Serif", "Fraunces", "Songti TC", serif',
+};
+const DISPLAY_LINKS = {
+  cormorant:  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap",
+  instrument: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap",
+};
+const PAPERS = {
+  warm: { paper:"#F5F0E4", paperAlt:"#ECE5D2" },
+  cool: { paper:"#EEF0EE", paperAlt:"#DEE3DE" },
+  bone: { paper:"#F8F4ED", paperAlt:"#EDE6D8" },
+};
+
+let TWEAKS = { ...TWEAK_DEFAULTS };
+
+function applyTweaks() {
+  const r = document.documentElement.style;
+  r.setProperty("--rust", ACCENTS[TWEAKS.accent]);
+  r.setProperty("--grain-opacity", TWEAKS.grain);
+
+  const p = PAPERS[TWEAKS.paper] || PAPERS.warm;
+  r.setProperty("--paper", p.paper);
+  r.setProperty("--paper-alt", p.paperAlt);
+
+  r.setProperty("--font-display", DISPLAY_FONTS[TWEAKS.display]);
+
+  if (DISPLAY_LINKS[TWEAKS.display] && !document.querySelector(`link[data-tweak="${TWEAKS.display}"]`)) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = DISPLAY_LINKS[TWEAKS.display];
+    link.dataset.tweak = TWEAKS.display;
+    document.head.appendChild(link);
+  }
+
+  // Reflect button state
+  document.querySelectorAll("#tweaks-panel .tw-radio").forEach(g => {
+    const key = g.dataset.key;
+    g.querySelectorAll("button").forEach(b => {
+      b.classList.toggle("on", b.dataset.val === TWEAKS[key]);
+    });
+  });
+  const gv = document.getElementById("tw-grain-val");
+  if (gv) gv.textContent = Number(TWEAKS.grain).toFixed(2);
+  const gi = document.getElementById("tw-grain");
+  if (gi) gi.value = TWEAKS.grain;
+}
+applyTweaks();
+
+function setTweak(key, val) {
+  TWEAKS[key] = val;
+  applyTweaks();
+  try {
+    window.parent.postMessage({ type: "__edit_mode_set_keys", edits: { [key]: val } }, "*");
+  } catch (e) {}
+}
+
+document.querySelectorAll("#tweaks-panel .tw-radio").forEach(g => {
+  const key = g.dataset.key;
+  g.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => setTweak(key, b.dataset.val));
+  });
+});
+document.getElementById("tw-grain").addEventListener("input", (e) => {
+  setTweak("grain", parseFloat(e.target.value));
+});
+
+// Edit-mode protocol
+window.addEventListener("message", (e) => {
+  const d = e.data || {};
+  if (d.type === "__activate_edit_mode") {
+    document.getElementById("tweaks-panel").classList.add("open");
+  } else if (d.type === "__deactivate_edit_mode") {
+    document.getElementById("tweaks-panel").classList.remove("open");
+  }
+});
+document.getElementById("tw-close").addEventListener("click", () => {
+  document.getElementById("tweaks-panel").classList.remove("open");
+  try { window.parent.postMessage({ type: "__edit_mode_dismissed" }, "*"); } catch (e) {}
+});
+
+try { window.parent.postMessage({ type: "__edit_mode_available" }, "*"); } catch (e) {}
+</script>
+
+</body>
+</html>

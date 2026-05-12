@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light only" />
+<meta name="theme-color" content="#F5F0E4" />
+<title>逐日 Itinerary · Kungsleden 北段 · 國王小徑</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/site.css" />
+
+<style>
+/* ============ Route page styles ============ */
+.day-section {
+  padding: clamp(56px, 8vw, 96px) 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.day-section.dark { background: var(--midnight); color: var(--paper); border-bottom: none; }
+.day-section.dark .eyebrow, .day-section.dark .mono { color: rgba(245,240,228,0.55); }
+.day-section.dark .rule { background: var(--line-dark); }
+.day-section.dark a { color: var(--amber); }
+
+.day-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: end;
+  margin-bottom: 48px;
+}
+.day-hero .num {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(140px, 22vw, 280px);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: var(--rust);
+  margin: 0 0 -0.05em;
+}
+.day-section.dark .day-hero .num { color: var(--amber); }
+.day-hero h1 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: clamp(36px, 5.5vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin: 12px 0 18px;
+  color: inherit;
+}
+.day-hero h1 em { font-style: italic; font-weight: 350; }
+.day-hero .lede {
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.55;
+  max-width: 50ch;
+  color: var(--ink-soft);
+  margin: 0 0 24px;
+}
+.day-section.dark .day-hero .lede { color: rgba(245,240,228,0.85); }
+
+.day-hero .photo { aspect-ratio: 4 / 5; box-shadow: 0 24px 48px -24px rgba(20,23,28,0.5); }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--ink-muted);
+}
+.day-section.dark .tag { border-color: var(--line-dark); color: rgba(245,240,228,0.7); }
+.tag.rust { border-color: var(--rust); color: var(--rust); }
+.tag.amber { border-color: var(--amber); color: var(--amber); }
+.tag.moss { border-color: var(--moss); color: var(--moss); }
+
+/* Stat strip per day */
+.day-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 40px;
+}
+.day-section.dark .day-stats { border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+.day-stats .cell { padding: 20px 18px 18px 0; border-right: 1px solid var(--line-soft); }
+.day-section.dark .day-stats .cell { border-right: 1px solid var(--line-dark-soft); }
+.day-stats .cell:last-child { border-right: none; padding-right: 0; }
+.day-stats .k {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.day-section.dark .day-stats .k { color: rgba(245,240,228,0.55); }
+.day-stats .v {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.day-section.dark .day-stats .v { color: var(--paper); }
+
+/* Profile (mini-map + elevation) */
+.profile-wrap {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(20px, 3vw, 36px);
+  margin: 0 0 48px;
+}
+.profile-card {
+  border: 1px solid var(--line);
+  background: var(--paper-alt);
+  padding: 24px;
+  border-radius: 2px;
+  position: relative;
+}
+.day-section.dark .profile-card { background: rgba(245,240,228,0.04); border-color: var(--line-dark); }
+.profile-card h3 {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 600;
+  display: flex; justify-content: space-between;
+  align-items: baseline;
+}
+.day-section.dark .profile-card h3 { color: rgba(245,240,228,0.6); }
+.profile-card h3 .meta {
+  font-family: var(--font-display);
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.day-section.dark .profile-card h3 .meta { color: var(--paper); }
+
+.minimap { width: 100%; height: 260px; border-radius: 2px; }
+.elev-svg { width: 100%; height: 200px; display: block; }
+
+/* Schedule (time strip) */
+.schedule {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  margin: 0 0 48px;
+}
+.day-section.dark .schedule { border-top-color: var(--line-dark); }
+.sched-row {
+  display: contents;
+}
+.sched-row .t {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--rust);
+  font-weight: 600;
+}
+.day-section.dark .sched-row .t { color: var(--amber); border-bottom-color: var(--line-dark-soft); }
+.sched-row .body {
+  padding: 18px 0 18px 24px;
+  border-bottom: 1px solid var(--line-soft);
+  border-left: 1px solid var(--line-soft);
+  padding-left: 24px;
+  position: relative;
+}
+.day-section.dark .sched-row .body { border-bottom-color: var(--line-dark-soft); border-left-color: var(--line-dark-soft); }
+.sched-row .body::before {
+  content: "";
+  position: absolute;
+  left: -5px; top: 26px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--rust);
+}
+.day-section.dark .sched-row .body::before { background: var(--midnight); border-color: var(--amber); }
+.sched-row .body h4 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0 0 4px;
+  color: inherit;
+}
+.sched-row .body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.day-section.dark .sched-row .body p { color: rgba(245,240,228,0.78); }
+
+/* See / Eat / Sleep tri-column */
+.ses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 48px;
+}
+.day-section.dark .ses-grid { border-color: var(--line-dark); }
+.ses-col {
+  padding: 28px 24px 28px 0;
+  border-right: 1px solid var(--line-soft);
+}
+.day-section.dark .ses-col { border-right-color: var(--line-dark-soft); }
+.ses-col:not(:first-child) { padding-left: 24px; }
+.ses-col:last-child { border-right: none; padding-right: 0; }
+.ses-col .icon {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 350;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--rust);
+  margin-bottom: 10px;
+}
+.day-section.dark .ses-col .icon { color: var(--amber); }
+.ses-col h4 {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+.day-section.dark .ses-col h4 { color: rgba(245,240,228,0.55); }
+.ses-col h5 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.day-section.dark .ses-col h5 { color: var(--paper); }
+.ses-col ul {
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.ses-col li {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+.day-section.dark .ses-col li { color: rgba(245,240,228,0.82); }
+.ses-col li::before {
+  content: "·";
+  color: var(--rust);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.1;
+}
+.day-section.dark .ses-col li::before { color: var(--amber); }
+.ses-col li b { font-weight: 600; color: var(--ink); }
+.day-section.dark .ses-col li b { color: var(--paper); }
+
+/* Photo gallery row per day */
+.gallery {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 12px;
+  margin: 0 0 48px;
+}
+.gallery .photo { aspect-ratio: 4 / 3; }
+.gallery .photo:first-child { aspect-ratio: 16 / 11; grid-row: span 1; }
+
+/* Notes block */
+.notes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.day-section.dark .notes-grid { border-color: var(--line-dark); }
+.note {
+  padding: 24px 28px 24px 0;
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.day-section.dark .note { border-color: var(--line-dark-soft); }
+.note:nth-child(2n) { padding-left: 28px; border-right: none; }
+.note h6 {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+.day-section.dark .note h6 { color: var(--amber); }
+.note p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.day-section.dark .note p { color: rgba(245,240,228,0.82); }
+.note p b { color: var(--ink); font-weight: 600; }
+.day-section.dark .note p b { color: var(--paper); }
+
+@media (max-width: 900px) {
+  .day-hero { grid-template-columns: 1fr; }
+  .day-hero .photo { aspect-ratio: 5 / 4; }
+  .profile-wrap { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery .photo:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .ses-grid { grid-template-columns: 1fr; }
+  .ses-col, .ses-col:not(:first-child) { padding: 24px 0; border-right: none; border-bottom: 1px solid var(--line-soft); }
+  .day-section.dark .ses-col { border-bottom-color: var(--line-dark-soft); }
+  .ses-col:last-child { border-bottom: none; }
+  .day-stats { grid-template-columns: 1fr 1fr; }
+  .day-stats .cell:nth-child(2) { border-right: none; }
+  .day-stats .cell:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+  .notes-grid { grid-template-columns: 1fr; }
+  .note, .note:nth-child(2n) { padding: 20px 0; border-right: none; border-left: none; }
+  .schedule { grid-template-columns: 70px 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top nav -->
+<div class="topstrip">
+  <div class="topstrip-inner">
+    <a href="../index.html" class="brand"><span class="dot"></span>FIELD JOURNAL · NO.01</a>
+    <nav>
+      <a href="../index.html">Overview</a>
+      <a href="route.html" class="active">Route</a>
+      <a href="kebnekaise.html">Kebnekaise</a>
+      <a href="logistics.html">Logistics</a>
+      <a href="huts.html">Huts</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Page header -->
+<section class="page-head" data-screen-label="01 Route Head">
+  <div class="container">
+    <div class="crumb">
+      <a href="../index.html">Field Journal</a>
+      <span class="sep">/</span>
+      <span class="now">Route · 逐日</span>
+    </div>
+    <h1 class="page-title reveal">逐日 <em>Itinerary.</em></h1>
+    <p class="page-sub reveal" style="--d:.1s">
+      四日 113 km · 由 Abisko National Park 樺木林,過 Kungsleden 最高點 Tjäktja Pass,
+      落腳 Kebnekaise 山腳。每日嘅起身時間、上落斜、訓邊、食咩、睇咩,
+      下面有齊。
+    </p>
+    <div class="page-meta reveal" style="--d:.18s">
+      <div class="cell"><div class="k">Total Distance</div><div class="v">113 km</div></div>
+      <div class="cell"><div class="k">Total Time</div><div class="v">31–37 h</div></div>
+      <div class="cell"><div class="k">Highest Point</div><div class="v">1,150 m</div></div>
+      <div class="cell"><div class="k">Total Climb</div><div class="v">+1,420 m</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- DAY 1                                                                   -->
+<!-- ====================================================================== -->
+<section class="day-section" id="day-1" data-screen-label="02 Day 1">
+  <div class="container">
+
+    <div class="day-hero">
+      <div>
+        <div class="tag-row reveal">
+          <span class="tag">Day 1 · 6月22日</span>
+          <span class="tag">Sun</span>
+          <span class="tag amber">Medium+</span>
+        </div>
+        <div class="num reveal" style="--d:.05s">01</div>
+        <h1 class="reveal" style="--d:.08s">Abisko<br/><em>→ Alesjaure</em></h1>
+        <p class="lede reveal" style="--d:.12s">
+          <b>由樺木林行去 fjäll 高原。</b>沿 Abiskojåkka 河上行,前 15 km 易行;
+          Abiskojaure 後上 <b>Kieronbacken 斜坡</b>過 tree line,
+          開揚到出嚟。Alesjaure 係 STF 北段最大山屋,湖邊有 sauna。
+        </p>
+      </div>
+      <div class="photo reveal" style="--d:.15s">
+        <img loading="eager" decoding="async"
+          src="https://images.unsplash.com/photo-1605804838675-5b0f6fd68b72?w=1400&q=75&auto=format&fit=crop"
+          alt="Abisko national park birch forest" />
+        <div class="photo-label">Day 1 · Abisko</div>
+        <div class="photo-credit">CARSTEN CARLSSON · UNSPLASH</div>
+      </div>
+    </div>
+
+    <div class="day-stats reveal">
+      <div class="cell"><div class="k">Distance</div><div class="v">30–36 km</div></div>
+      <div class="cell"><div class="k">Climb / Drop</div><div class="v">+480 / −150 m</div></div>
+      <div class="cell"><div class="k">Walking Time</div><div class="v">9–11 h</div></div>
+      <div class="cell"><div class="k">Sleep</div><div class="v">STF Alesjaure</div></div>
+    </div>
+
+    <!-- Mini map + elevation -->
+    <div class="profile-wrap">
+      <div class="profile-card reveal">
+        <h3>Mini-Map · 路線 <span class="meta">Abisko → Alesjaure</span></h3>
+        <div class="minimap" id="map-d1"></div>
+      </div>
+      <div class="profile-card reveal" style="--d:.08s">
+        <h3>Elevation · 上落斜 <span class="meta">+480 m</span></h3>
+        <svg class="elev-svg" viewBox="0 0 600 200" preserveAspectRatio="none" aria-label="Day 1 elevation">
+          <defs>
+            <linearGradient id="el1" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#A6502E" stop-opacity="0.35"/>
+              <stop offset="1" stop-color="#A6502E" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- grid -->
+          <g stroke="rgba(20,23,28,0.10)" stroke-width="0.5">
+            <line x1="0" y1="50" x2="600" y2="50"/>
+            <line x1="0" y1="100" x2="600" y2="100"/>
+            <line x1="0" y1="150" x2="600" y2="150"/>
+          </g>
+          <!-- elevation poly: 380m start, 450 at 8km, 480 at 14km (Abiskojaure), climbs to 800 at 22km, plateau 850, descend 740 at 34km -->
+          <path d="M0,150 L80,138 L160,128 L220,125 L260,130 L340,75 L420,55 L500,68 L600,82 L600,200 L0,200 Z"
+                fill="url(#el1)"/>
+          <path d="M0,150 L80,138 L160,128 L220,125 L260,130 L340,75 L420,55 L500,68 L600,82"
+                fill="none" stroke="#A6502E" stroke-width="2"/>
+          <!-- waypoints -->
+          <g font-family="JetBrains Mono, monospace" font-size="9" fill="#5B5E66" letter-spacing="0.05em">
+            <circle cx="0" cy="150" r="3" fill="#A6502E"/>
+            <text x="6" y="170">ABISKO · 380m · 0 km</text>
+            <circle cx="220" cy="125" r="3" fill="#A6502E"/>
+            <text x="226" y="115">ABISKOJAURE · 14 km</text>
+            <circle cx="340" cy="75" r="3" fill="#A6502E"/>
+            <text x="280" y="60">TREE LINE · 22 km</text>
+            <circle cx="600" cy="82" r="3" fill="#A6502E"/>
+            <text x="500" y="72" text-anchor="start">ALESJAURE · 740m</text>
+          </g>
+          <text x="0" y="14" font-family="JetBrains Mono, monospace" font-size="9" fill="#5B5E66">900 m</text>
+          <text x="0" y="194" font-family="JetBrains Mono, monospace" font-size="9" fill="#5B5E66">300 m</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Time schedule -->
+    <div class="schedule reveal">
+      <div class="sched-row">
+        <div class="t">06:30</div>
+        <div class="body">
+          <h4>起身 · Abisko Turiststation</h4>
+          <p>STF 早餐 buffet 開到 8 am。最後一次 buffet 食到飽 — 食兩碗 muesli + 雞蛋 + 鯡魚。袋好麵包做 lunch。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">07:30</div>
+        <div class="body">
+          <h4>出發 · 沿 Abiskojåkka 河上</h4>
+          <p>離開站,過 Abisko canyon 鐵橋,直入樺木林。頭兩三粒鐘平坦,木板路為主,跟河上行。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">11:30</div>
+        <div class="body">
+          <h4>中午休息 · Abiskojaure 山屋</h4>
+          <p>14 km 處嘅 STF 山屋,有細小 shop 賣餅同朱古力。喺湖邊食 lunch,沖杯咖啡。如果太累呢度有 16 床可以瞓 (建議改去 Alesjaure)。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">13:00</div>
+        <div class="body">
+          <h4>重新出發 · 上 Kieronbacken 斜坡</h4>
+          <p>離開湖之後最辛苦嗰段。林線(tree line)前後 2 km 上斜,登上 800 m 開揚 fells。中途有幾個 view point 望返後面 Lapporten U 形山口。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">17:30</div>
+        <div class="body">
+          <h4>抵達 · STF Alesjaure</h4>
+          <p>湖邊木屋一字排開。check-in 後拎柴煲水。<b>夜晚 7–9 pm sauna time</b> (男女分時),完咗跳落湖。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">22:00</div>
+        <div class="body">
+          <h4>瞓覺 · 但天還光</h4>
+          <p>6月底永晝,11 pm 太陽都仲喺度。眼罩 + 耳塞必要。<b>朝早 5:30 起身為 Day 2 — 過 Tjäktja Pass 要早。</b></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- See / Eat / Sleep -->
+    <div class="ses-grid">
+      <div class="ses-col reveal">
+        <div class="icon">◉</div>
+        <h4>睇咩 · See</h4>
+        <h5>Lapporten 同馴鹿</h5>
+        <ul>
+          <li><b>Lapporten</b> — 完美 U 形冰川山口,Sami 文化標誌,行 1 km 後回望最靚</li>
+          <li><b>Abisko 大峽谷</b> — 出發 200 m 就到,深 20 m,Abiskojåkka 河流穿</li>
+          <li><b>馴鹿群</b> — 6 月底 calving 期,Tree line 後常見</li>
+          <li><b>Lapland 鳥</b> — 雪鵐 (snow bunting)、白枕鶫</li>
+        </ul>
+      </div>
+      <div class="ses-col reveal" style="--d:.06s">
+        <div class="icon">▲</div>
+        <h4>食咩 · Eat</h4>
+        <h5>Abisko 起飛食一餐</h5>
+        <ul>
+          <li><b>Abisko STF 早餐</b> 195 SEK · 馴鹿肉腸 + 黑麥包 + 醃鯡魚</li>
+          <li><b>Abiskojaure shop</b> · Snickers 25 SEK · 即食粥包 45 SEK</li>
+          <li><b>背包 lunch</b> · 黑麥包 + 煙三文魚 + Kvikk Lunsj 朱古力</li>
+          <li><b>Alesjaure 自煮</b> · 山屋有煤氣 stove · 帶 Real Turmat 包</li>
+        </ul>
+      </div>
+      <div class="ses-col reveal" style="--d:.12s">
+        <div class="icon">⌂</div>
+        <h4>訓邊 · Sleep</h4>
+        <h5>STF Alesjaure 山屋</h5>
+        <ul>
+          <li><b>88 床</b> · STF 北段最大山屋 · 不能預訂 (first-come)</li>
+          <li><b>會員 555 SEK</b> · 非會員 855 SEK · 含廚房 + 煤氣</li>
+          <li><b>湖邊 sauna</b> 90 SEK · 19:00–21:00 開放</li>
+          <li><b>細 shop</b> 賣即食、酒、襪</li>
+          <li><b>無電/無 wifi</b> · 太陽能燈 24h</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Photo gallery -->
+    <div class="gallery reveal">
+      <div class="photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1633796256702-002adea33876?w=1400&q=75&auto=format&fit=crop" alt="Lapland tundra"/>
+        <div class="photo-label">Tree line</div>
+        <div class="photo-credit">MATS HAGWALL · UNSPLASH</div>
+      </div>
+      <div class="photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1512236253181-a8038d12f617?w=1000&q=75&auto=format&fit=crop" alt="Singi area"/>
+        <div class="photo-label">Sami land</div>
+      </div>
+      <div class="photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1576253689648-7fdcbd464dff?w=1000&q=75&auto=format&fit=crop" alt="Northern landscape"/>
+        <div class="photo-label">Lapporten</div>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="notes-grid">
+      <div class="note reveal">
+        <h6>⚡ Shortcut</h6>
+        <p><b>Alesjaure boat shuttle</b> · 500 SEK · 慳尾 6 km 同 1.5 小時。6 月底冰未必融晒,
+        check STF app。如果疲倦或者落雨,值搭。</p>
+      </div>
+      <div class="note reveal" style="--d:.06s">
+        <h6>⚠ Watch out</h6>
+        <p><b>第一日唔好 push 太盡</b> · 36 km + 第一日適應行李重,真正力氣去到 Day 2 過 pass 先用。
+        Abiskojaure 過夜都係 option。</p>
+      </div>
+      <div class="note reveal">
+        <h6>📡 Signal</h6>
+        <p>Abisko 有 4G · Abiskojaure 細弱信號 · <b>Alesjaure 之後完全無</b>。
+        將緊急聯絡發出去,通知屋企連續 4 日靜音。</p>
+      </div>
+      <div class="note reveal" style="--d:.06s">
+        <h6>💧 Water</h6>
+        <p>整條河水可飲 · 帶 0.75 L 樽就夠。山屋有 boil 過嘅水免費。
+        DEET 開始有用 — 6 月底蚊未爆發,但已經出。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- DAY 2 (DARK)                                                            -->
+<!-- ====================================================================== -->
+<section class="day-section dark" id="day-2" data-screen-label="03 Day 2">
+  <div class="container">
+    <div class="day-hero">
+      <div>
+        <div class="tag-row reveal">
+          <span class="tag">Day 2 · 6月23日</span>
+          <span class="tag">Mon</span>
+          <span class="tag rust">Hardest</span>
+        </div>
+        <div class="num reveal" style="--d:.05s">02</div>
+        <h1 class="reveal" style="--d:.08s">Alesjaure<br/><em>→ Sälka</em></h1>
+        <p class="lede reveal" style="--d:.12s">
+          <b>全程最高潮、最辛苦。</b>過 Kungsleden 最高點 <b>Tjäktja Pass 1,150 m</b>,
+          6 月底仲有殘雪。起霧時能見度跌到 10 m,GPS + 紙地圖必備。
+          落 pass 後再行 9 km 至 Sälka,日落都未完成。
+        </p>
+      </div>
+      <div class="photo reveal" style="--d:.15s">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1512236253181-a8038d12f617?w=1400&q=75&auto=format&fit=crop"
+          alt="Tjäktja Pass area" />
+        <div class="photo-label">Day 2 · Tjäktja Pass</div>
+        <div class="photo-credit">MATS HAGWALL · UNSPLASH</div>
+      </div>
+    </div>
+
+    <div class="day-stats reveal">
+      <div class="cell"><div class="k">Distance</div><div class="v">26 km</div></div>
+      <div class="cell"><div class="k">Climb / Drop</div><div class="v">+550 / −430 m</div></div>
+      <div class="cell"><div class="k">Walking Time</div><div class="v">9–10 h</div></div>
+      <div class="cell"><div class="k">Sleep</div><div class="v">STF Sälka</div></div>
+    </div>
+
+    <div class="profile-wrap">
+      <div class="profile-card reveal">
+        <h3>Mini-Map · 路線 <span class="meta">Alesjaure → Sälka</span></h3>
+        <div class="minimap" id="map-d2"></div>
+      </div>
+      <div class="profile-card reveal" style="--d:.08s">
+        <h3>Elevation · 上落斜 <span class="meta">+550 m · Pass 1,150m</span></h3>
+        <svg class="elev-svg" viewBox="0 0 600 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="el2" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#E89F3B" stop-opacity="0.4"/>
+              <stop offset="1" stop-color="#E89F3B" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(245,240,228,0.10)" stroke-width="0.5">
+            <line x1="0" y1="50" x2="600" y2="50"/>
+            <line x1="0" y1="100" x2="600" y2="100"/>
+            <line x1="0" y1="150" x2="600" y2="150"/>
+          </g>
+          <!-- start 740, gradual to 950 at tjäktja hut (13km, x=300), climb to 1150 at pass (17km, x=400), drop steeply to 870 at sälka (26km, x=600) -->
+          <path d="M0,90 L100,72 L200,55 L300,42 L380,18 L420,22 L500,55 L600,75 L600,200 L0,200 Z" fill="url(#el2)"/>
+          <path d="M0,90 L100,72 L200,55 L300,42 L380,18 L420,22 L500,55 L600,75" fill="none" stroke="#E89F3B" stroke-width="2"/>
+          <g font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(245,240,228,0.7)" letter-spacing="0.05em">
+            <circle cx="0" cy="90" r="3" fill="#E89F3B"/>
+            <text x="6" y="105">ALESJAURE · 740m</text>
+            <circle cx="300" cy="42" r="3" fill="#E89F3B"/>
+            <text x="245" y="32">TJÄKTJA · 13 km · 950m</text>
+            <circle cx="380" cy="18" r="3" fill="#E89F3B"/>
+            <text x="320" y="12">★ PASS 1,150m</text>
+            <circle cx="600" cy="75" r="3" fill="#E89F3B"/>
+            <text x="510" y="95" text-anchor="start">SÄLKA · 870m</text>
+          </g>
+          <text x="0" y="14" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(245,240,228,0.6)">1,200m</text>
+          <text x="0" y="194" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(245,240,228,0.6)">600m</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="schedule reveal">
+      <div class="sched-row">
+        <div class="t">05:30</div>
+        <div class="body">
+          <h4>起身 · 早!</h4>
+          <p>過 pass 要喺天氣最穩定嘅 morning window 內完成。山屋廚房 4:30 已經有人,煲熱粥 + 即溶咖啡。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">06:30</div>
+        <div class="body">
+          <h4>出發 · 沿河上 Tjäktja 山谷</h4>
+          <p>離開 Alesjaure,沿 Tjäktjajåkka 河谷上斜。前 5 km 平坦,木板路。之後 8 km 持續緩升入山谷深處。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">11:00</div>
+        <div class="body">
+          <h4>到 · Tjäktja 山屋</h4>
+          <p>13 km 處,950 m。中午休息 1 鐘。山屋細,有 wardens、煲水、上廁所。<b>last chance for hot drink before pass.</b></p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">12:00</div>
+        <div class="body">
+          <h4>上 pass · 最後 4 km 200 m 上斜</h4>
+          <p>離開 Tjäktja hut 後,連續上斜 4 km,200 m gain。Switchbacks。6 月底沿路有雪斑同小溪。pass 前 100 m 最辛苦。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">13:30</div>
+        <div class="body">
+          <h4>★ Tjäktja Pass 1,150 m</h4>
+          <p>Kungsleden 最高點。Pass 上有 <b>emergency shelter</b> (紅色細木屋),即使 white-out 都搵到。拍照、避風、食巧克力 20 分鐘。<b>唔好留太耐 — 寒。</b></p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">14:00</div>
+        <div class="body">
+          <h4>落山 · 入 Tjäktjavagge 山谷</h4>
+          <p>下坡 9 km 至 Sälka,先 steep 後 gentle。風景一路開揚。中段過小溪,有時要踩水。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">17:00</div>
+        <div class="body">
+          <h4>抵達 · STF Sälka</h4>
+          <p>河邊 80 床細山屋。煲熱湯、換襪、攤喺床上面 1 鐘。<b>Sälka sauna</b> 19:00 開,90 SEK,精神返晒。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">21:00</div>
+        <div class="body">
+          <h4>瞓 · 仲早啲</h4>
+          <p>今日辛苦 — 早瞓。明天 Singi 之後轉東入 Ladtjovagge 行 26 km,但好平。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ses-grid">
+      <div class="ses-col reveal">
+        <div class="icon">◉</div>
+        <h4>睇咩 · See</h4>
+        <h5>Pass + 殘雪 panorama</h5>
+        <ul>
+          <li><b>Tjäktja Pass</b> 1,150 m 360° view · 北望 Alesjaure 山谷,南望 Tjäktjavagge</li>
+          <li><b>殘雪 patch</b> · 6 月底 pass 前後仲有 30–50% snow cover</li>
+          <li><b>Tjäktjavagge 山谷</b> · 落 pass 後 U 形冰川山谷,鬼斧神工</li>
+          <li><b>Arctic skua</b> 北極鷗 · pass 附近築巢,會俯衝攻擊</li>
+        </ul>
+      </div>
+      <div class="ses-col reveal" style="--d:.06s">
+        <div class="icon">▲</div>
+        <h4>食咩 · Eat</h4>
+        <h5>輕便 + 高熱量</h5>
+        <ul>
+          <li><b>早餐(山屋)</b> · 燕麥粥 + 葡萄乾 + 黑咖啡</li>
+          <li><b>Tjäktja hut hot drink</b> · 30 SEK · 上 pass 前最後一杯</li>
+          <li><b>Pass 上 snack</b> · Snickers ×2 · 杏仁 · 鹹脆餅</li>
+          <li><b>Sälka 晚餐自煮</b> · Real Turmat 「Beef Stew」 89 SEK</li>
+        </ul>
+      </div>
+      <div class="ses-col reveal" style="--d:.12s">
+        <div class="icon">⌂</div>
+        <h4>訓邊 · Sleep</h4>
+        <h5>STF Sälka 山屋</h5>
+        <ul>
+          <li><b>80 床</b> · 河邊 · 不能預訂</li>
+          <li><b>會員 555 SEK</b> · 含廚房 + gas</li>
+          <li><b>Sauna 90 SEK</b> · 19:00–21:00 · 男女輪</li>
+          <li><b>細 shop</b> 賣即食、襪、酒</li>
+          <li><b>飲水</b>直接河取 — 純淨</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gallery reveal">
+      <div class="photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1633796256702-002adea33876?w=1400&q=75&auto=format&fit=crop" alt="Nallo camping by lake"/>
+        <div class="photo-label">Tjäktjavagge</div>
+        <div class="photo-credit">MATS HAGWALL · UNSPLASH</div>
+      </div>
+      <div class="photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1576253689648-7fdcbd464dff?w=1000&q=75&auto=format&fit=crop" alt="Snow patches"/>
+        <div class="photo-label">Pass 殘雪</div>
+      </div>
+      <div class="photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1605804838675-5b0f6fd68b72?w=1000&q=75&auto=format&fit=crop" alt="Mountains"/>
+        <div class="photo-label">Snow line</div>
+      </div>
+    </div>
+
+    <div class="notes-grid">
+      <div class="note reveal">
+        <h6>⚠ White-out</h6>
+        <p><b>Pass 起霧</b> · 能見度可跌至 10 m · 跟石堆 (cairn) 一個一個行。GPS + 紙圖 必備。如果風太大 ≥15 m/s 或者落大雪 → 退返 Tjäktja hut 等 24 小時。</p>
+      </div>
+      <div class="note reveal" style="--d:.06s">
+        <h6>🧊 雪坡</h6>
+        <p><b>6 月底 pass 前後</b>仍然有不規則雪斑。穿短 gaiter (snow gaiter) 防鞋濕。如雪坡傾斜 ≥30° 考慮微抓 (micro-spike)。</p>
+      </div>
+      <div class="note reveal">
+        <h6>📡 Emergency</h6>
+        <p>Pass 上有 <b>紅色 emergency shelter</b>,任何天氣即使 white-out 都搵到。內有應急食物、火種、毛氈。Garmin inReach 必開。</p>
+      </div>
+      <div class="note reveal" style="--d:.06s">
+        <h6>📏 Pace</h6>
+        <p>Plan 4 km/h 平地,2 km/h 上 pass,3 km/h 落山。Tjäktja hut 設為 deadline 11:30 — 過咗呢個時間先決定上唔上 pass。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- DAY 3                                                                   -->
+<!-- ====================================================================== -->
+<section class="day-section" id="day-3" data-screen-label="04 Day 3">
+  <div class="container">
+    <div class="day-hero">
+      <div>
+        <div class="tag-row reveal">
+          <span class="tag">Day 3 · 6月24日</span>
+          <span class="tag">Tue</span>
+          <span class="tag amber">Medium</span>
+        </div>
+        <div class="num reveal" style="--d:.05s">03</div>
+        <h1 class="reveal" style="--d:.08s">Sälka<br/><em>→ Kebnekaise</em></h1>
+        <p class="lede reveal" style="--d:.12s">
+          <b>離開 Kungsleden 主線。</b>由 Sälka 行 12 km 至 Singi,轉東入 <b>Ladtjovagge 山谷</b>
+          直奔 Kebnekaise Mountain Station。最後一段慢慢上,沿冰川河行。
+          山屋有<b>正規餐廳同冷熱水淋浴</b> — 第一次有花灑沖涼。
+        </p>
+      </div>
+      <div class="photo reveal" style="--d:.15s">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1576253689648-7fdcbd464dff?w=1400&q=75&auto=format&fit=crop"
+          alt="Kebnekaise area" />
+        <div class="photo-label">Day 3 · Kebnekaise</div>
+        <div class="photo-credit">ANNA KUBIAK · UNSPLASH</div>
+      </div>
+    </div>
+
+    <div class="day-stats reveal">
+      <div class="cell"><div class="k">Distance</div><div class="v">26 km</div></div>
+      <div class="cell"><div class="k">Climb / Drop</div><div class="v">+220 / −390 m</div></div>
+      <div class="cell"><div class="k">Walking Time</div><div class="v">8–9 h</div></div>
+      <div class="cell"><div class="k">Sleep</div><div class="v">STF Kebnekaise Stn</div></div>
+    </div>
+
+    <div class="profile-wrap">
+      <div class="profile-card reveal">
+        <h3>Mini-Map · 路線 <span class="meta">Sälka → Kebnekaise</span></h3>
+        <div class="minimap" id="map-d3"></div>
+      </div>
+      <div class="profile-card reveal" style="--d:.08s">
+        <h3>Elevation · 上落斜 <span class="meta">緩降為主</span></h3>
+        <svg class="elev-svg" viewBox="0 0 600 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="el3" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#5C6B4A" stop-opacity="0.4"/>
+              <stop offset="1" stop-color="#5C6B4A" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(20,23,28,0.10)" stroke-width="0.5">
+            <line x1="0" y1="50" x2="600" y2="50"/>
+            <line x1="0" y1="100" x2="600" y2="100"/>
+            <line x1="0" y1="150" x2="600" y2="150"/>
+          </g>
+          <!-- sälka 870 to kuoperjokk 800 at 6km, singi 700 at 12km (x=276), then turn east, gentle rise to ladtjovagge, kebne station 700m at 26km -->
+          <path d="M0,80 L80,90 L180,110 L276,135 L360,125 L450,120 L540,110 L600,115 L600,200 L0,200 Z" fill="url(#el3)"/>
+          <path d="M0,80 L80,90 L180,110 L276,135 L360,125 L450,120 L540,110 L600,115" fill="none" stroke="#5C6B4A" stroke-width="2"/>
+          <g font-family="JetBrains Mono, monospace" font-size="9" fill="#5B5E66" letter-spacing="0.05em">
+            <circle cx="0" cy="80" r="3" fill="#5C6B4A"/>
+            <text x="6" y="70">SÄLKA · 870m</text>
+            <circle cx="276" cy="135" r="3" fill="#A6502E"/>
+            <text x="200" y="155">★ SINGI · 12 km · 700m</text>
+            <circle cx="600" cy="115" r="3" fill="#5C6B4A"/>
+            <text x="490" y="105" text-anchor="start">KEBNEKAISE · 700m</text>
+          </g>
+          <text x="0" y="14" font-family="JetBrains Mono, monospace" font-size="9" fill="#5B5E66">1,000m</text>
+          <text x="0" y="194" font-family="JetBrains Mono, monospace" font-size="9" fill="#5B5E66">500m</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="schedule reveal">
+      <div class="sched-row">
+        <div class="t">06:30</div>
+        <div class="body">
+          <h4>起身 · 慢慢嚟</h4>
+          <p>琴日辛苦,今日鬆少少。早餐山屋自煮燕麥 + 即溶咖啡。檢查腳水泡同護膝。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">07:30</div>
+        <div class="body">
+          <h4>出發 · Sälka → Kaitumjaure → Singi</h4>
+          <p>沿 Tjäktjavagge 山谷落,大部分木板路,輕鬆。12 km 至 Singi,呢度係 trail junction。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">11:30</div>
+        <div class="body">
+          <h4>★ Singi · 離開 Kungsleden 主線</h4>
+          <p>嗰個分岔位:南落係 Kebnekaise 既傳統 Kungsleden,東轉係 Ladtjovagge 入山。<b>食 lunch 1 鐘,影相紀念。</b>呢度往後就唔再行 Kungsleden 喇。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">12:30</div>
+        <div class="body">
+          <h4>轉東 · 入 Ladtjovagge 山谷</h4>
+          <p>沿 Ladtjojokka 河上行,慢慢望到 Kebnekaise 山體出現右前方。路面平,但要過幾條冰川溪 — 可以踩石或者踩水。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">15:30</div>
+        <div class="body">
+          <h4>抵達 · STF Kebnekaise Fjällstation</h4>
+          <p>大型木建築群,有正式 reception。check-in 拎房卡。<b>沖個熱水涼 30 分鐘 — 第一次。</b></p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">18:00</div>
+        <div class="body">
+          <h4>餐廳食晚餐</h4>
+          <p>正式餐廳 · 3-course 540 SEK · 馴鹿 stew + 雲莓 dessert。要 book。<b>啤酒 75 SEK</b>。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">20:00</div>
+        <div class="body">
+          <h4>★ Mandatory briefing (如跟團攻頂)</h4>
+          <p>STF guide 8 pm 山屋大廳開會 · 介紹明天西路、要帶嘅 gear、check 你嘅鞋。<b>唔出席 = 唔可以跟團。</b></p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">21:30</div>
+        <div class="body">
+          <h4>瞓覺 · Day 4 巴士早</h4>
+          <p>明朝 11:55 尾班巴士去 Kiruna · 6 am 起身。或者 stay extra night 攻頂 (見 <a href="kebnekaise.html">Kebnekaise 頁</a>)。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ses-grid">
+      <div class="ses-col reveal">
+        <div class="icon">◉</div>
+        <h4>睇咩 · See</h4>
+        <h5>Kebnekaise massif 出場</h5>
+        <ul>
+          <li><b>Singi cairn</b> · Sami 石碑 · 行咗 60% 全程嘅 milestone</li>
+          <li><b>Ladtjovagge 山谷</b> · 兩邊冰川削嘅花崗岩壁</li>
+          <li><b>Kebnekaise Sydtoppen</b> · 山屋仰望 · 1,400 m 直接抬頭</li>
+          <li><b>Storglaciären 冰川</b> · 山屋後面 · 北歐最深研究嘅冰川</li>
+        </ul>
+      </div>
+      <div class="ses-col reveal" style="--d:.06s">
+        <div class="icon">▲</div>
+        <h4>食咩 · Eat</h4>
+        <h5>第一次有餐廳!</h5>
+        <ul>
+          <li><b>Kebnekaise restaurant</b> · 3-course set 540 SEK · 馴鹿 / 鱒魚 / 雲莓 cake</li>
+          <li><b>啤酒 Norrlands Guld</b> 75 SEK · 山屋唯一可以買啤酒嘅點</li>
+          <li><b>Hot waffle 60 SEK</b> · 雲莓醬 + 鮮奶油</li>
+          <li><b>早餐 buffet</b> 245 SEK · 7–9 am</li>
+        </ul>
+      </div>
+      <div class="ses-col reveal" style="--d:.12s">
+        <div class="icon">⌂</div>
+        <h4>訓邊 · Sleep</h4>
+        <h5>Mountain Station (升級)</h5>
+        <ul>
+          <li><b>Dorm (4–6 床)</b> 695 SEK / 晚</li>
+          <li><b>雙人房</b> 2,290 SEK · 強烈建議</li>
+          <li><b>有冷熱水淋浴</b> · 4 日嚟第一次!</li>
+          <li><b>Sauna 免費</b> · 含在房錢內</li>
+          <li><b>必須提早預訂</b> · 5 月前訂</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gallery reveal">
+      <div class="photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1512236253181-a8038d12f617?w=1400&q=75&auto=format&fit=crop" alt="Singi area"/>
+        <div class="photo-label">Singi junction</div>
+        <div class="photo-credit">MATS HAGWALL · UNSPLASH</div>
+      </div>
+      <div class="photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1605804838675-5b0f6fd68b72?w=1000&q=75&auto=format&fit=crop" alt="Glacier valley"/>
+        <div class="photo-label">Ladtjovagge</div>
+      </div>
+      <div class="photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1633796256702-002adea33876?w=1000&q=75&auto=format&fit=crop" alt="Mountain station"/>
+        <div class="photo-label">Fjällstation</div>
+      </div>
+    </div>
+
+    <div class="notes-grid">
+      <div class="note reveal">
+        <h6>★ Singi 是分水嶺</h6>
+        <p><b>到 Singi 完成 Kungsleden 北段官方終點</b>。再行落南就係 Kungsleden 全長 440 km 嘅 second leg。轉東入 Kebnekaise 係<b>大部分人會選嘅路</b>,但唔係正式 Kungsleden。</p>
+      </div>
+      <div class="note reveal" style="--d:.06s">
+        <h6>🚿 Shower</h6>
+        <p>Mountain Station <b>有冷熱水淋浴</b> · 第一次可以正式洗頭 · 沖 30 分鐘無人會嬲。
+        記住<b>早入廁所</b>,7–8 pm 排隊。</p>
+      </div>
+      <div class="note reveal">
+        <h6>📡 Signal returns</h6>
+        <p>Kebnekaise Mountain Station <b>有 wifi 同 4G</b> (Telia 服務)!4 日後第一次有信號 · 報平安、check 天氣、訂 Kiruna 酒店。</p>
+      </div>
+      <div class="note reveal" style="--d:.06s">
+        <h6>💪 Decision Point</h6>
+        <p>到呢度,決定:<b>(A) 下山去 Nikkaluokta</b> 完成 4 日 trip · 或者
+        <b>(B) 加 2 日攻頂 Kebnekaise 南峰</b> (跟 STF guide 團)。詳見 <a href="kebnekaise.html">Kebnekaise 頁</a>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- DAY 4 (DARK)                                                            -->
+<!-- ====================================================================== -->
+<section class="day-section dark" id="day-4" data-screen-label="05 Day 4">
+  <div class="container">
+    <div class="day-hero">
+      <div>
+        <div class="tag-row reveal">
+          <span class="tag">Day 4 · 6月25日</span>
+          <span class="tag">Wed</span>
+          <span class="tag moss">Easy</span>
+        </div>
+        <div class="num reveal" style="--d:.05s">04</div>
+        <h1 class="reveal" style="--d:.08s">Kebnekaise<br/><em>→ Nikkaluokta</em></h1>
+        <p class="lede reveal" style="--d:.12s">
+          <b>下山日,但要早起。</b>沿 <b>Dag Hammarskjöld Trail</b> 19 km 緩降,
+          中段有 <b>Láddjujávri 湖 boat shuttle</b> 慳 5–6 km。
+          目標:11:55 Nikkaluokta 巴士去 Kiruna · 食 Sami burger · 落火車食晚餐去斯德哥爾摩。
+        </p>
+      </div>
+      <div class="photo reveal" style="--d:.15s">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1633796256702-002adea33876?w=1400&q=75&auto=format&fit=crop"
+          alt="Nikkaluokta lake area" />
+        <div class="photo-label">Day 4 · Nikkaluokta</div>
+        <div class="photo-credit">MATS HAGWALL · UNSPLASH</div>
+      </div>
+    </div>
+
+    <div class="day-stats reveal">
+      <div class="cell"><div class="k">Distance</div><div class="v">19 km</div></div>
+      <div class="cell"><div class="k">Climb / Drop</div><div class="v">+50 / −230 m</div></div>
+      <div class="cell"><div class="k">Walking Time</div><div class="v">5–7 h</div></div>
+      <div class="cell"><div class="k">Bus</div><div class="v">11:55 last</div></div>
+    </div>
+
+    <div class="profile-wrap">
+      <div class="profile-card reveal">
+        <h3>Mini-Map · 路線 <span class="meta">Kebnekaise → Nikkaluokta</span></h3>
+        <div class="minimap" id="map-d4"></div>
+      </div>
+      <div class="profile-card reveal" style="--d:.08s">
+        <h3>Elevation · 上落斜 <span class="meta">緩降 230 m</span></h3>
+        <svg class="elev-svg" viewBox="0 0 600 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="el4" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#6B8FA3" stop-opacity="0.4"/>
+              <stop offset="1" stop-color="#6B8FA3" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(245,240,228,0.10)" stroke-width="0.5">
+            <line x1="0" y1="50" x2="600" y2="50"/>
+            <line x1="0" y1="100" x2="600" y2="100"/>
+            <line x1="0" y1="150" x2="600" y2="150"/>
+          </g>
+          <!-- 700m start, gentle to 600 at Láddjujávri (10km, x=315), then to 480m at Nikkaluokta (19km, x=600) -->
+          <path d="M0,70 L100,85 L200,105 L315,125 L420,150 L520,165 L600,170 L600,200 L0,200 Z" fill="url(#el4)"/>
+          <path d="M0,70 L100,85 L200,105 L315,125 L420,150 L520,165 L600,170" fill="none" stroke="#6B8FA3" stroke-width="2"/>
+          <g font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(245,240,228,0.7)" letter-spacing="0.05em">
+            <circle cx="0" cy="70" r="3" fill="#6B8FA3"/>
+            <text x="6" y="60">KEBNEKAISE · 700m</text>
+            <circle cx="315" cy="125" r="3" fill="#E89F3B"/>
+            <text x="220" y="115">⛴ LÁDDJUJÁVRI · 10 km · boat option</text>
+            <circle cx="600" cy="170" r="3" fill="#6B8FA3"/>
+            <text x="480" y="160" text-anchor="start">NIKKALUOKTA · 470m</text>
+          </g>
+          <text x="0" y="14" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(245,240,228,0.6)">800m</text>
+          <text x="0" y="194" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(245,240,228,0.6)">400m</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="schedule reveal">
+      <div class="sched-row">
+        <div class="t">05:30</div>
+        <div class="body">
+          <h4>起身 · 早餐 buffet</h4>
+          <p>Mountain Station 餐廳 6 am 開,buffet 245 SEK。最後一次 eat-all 機會 — 食兩碗。pack 完所有,結帳。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">06:30</div>
+        <div class="body">
+          <h4>出發 · 沿 Dag Hammarskjöld Trail</h4>
+          <p>下山,跟黃色標記 (Kungsleden 係紅色)。前 5 km 沿冰川溪緩降,木板路 + 石路混。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">09:30</div>
+        <div class="body">
+          <h4>★ Láddjujávri 湖 · 決定踩唔踩 boat</h4>
+          <p>10 km 處湖邊有 <b>boat dock</b>。船 (Enoks) 一鐘一班,250 SEK,慳 6 km · 1.5 鐘。船程 20 分鐘。<b>如果想趕 11:55 巴士 → 踩船。</b></p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">11:00</div>
+        <div class="body">
+          <h4>到 · Nikkaluokta 村</h4>
+          <p>Sami village。<b>Lap Dånalds 小食店</b>(STF 唯一在地 burger 店)— 馴鹿 burger 175 SEK。袋好上巴士。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">11:55</div>
+        <div class="body">
+          <h4>巴士 · Nikkaluokta → Kiruna</h4>
+          <p>Nikkaluoktaexpressen · 1.5 鐘 · 175 SEK · 終點 Kiruna 巴士總站。<b>呢班係尾班 morning bus</b>,下班 14:45。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">14:00</div>
+        <div class="body">
+          <h4>Kiruna · 沖涼 + Foton</h4>
+          <p>Camp Ripan / Scandic Ferrum 沖涼。<b>Kiruna 教堂</b> (世界最美木教堂 2001) 必去。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">18:00</div>
+        <div class="body">
+          <h4>晚餐 · Camp Ripan 餐廳 (Sami fine dining)</h4>
+          <p>Sami tasting menu 695 SEK。馴鹿肉炭烤、紅 berry 凍湯、雲莓 panna cotta。</p>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="t">21:00</div>
+        <div class="body">
+          <h4>★ 火車 · Kiruna → Stockholm 夜車</h4>
+          <p>SJ 夜車 21:30 出發,翌朝 09:30 到 Stockholm。<b>2-bunk sleeper 950 SEK</b>。永晝下嘅夜車奇景。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ses-grid">
+      <div class="ses-col reveal">
+        <div class="icon">◉</div>
+        <h4>睇咩 · See</h4>
+        <h5>Sami 文化收尾</h5>
+        <ul>
+          <li><b>Láddjujávri 湖</b> · 冰川融水湖 · 翠綠色 · 湖中央回望 Kebnekaise massif</li>
+          <li><b>Nikkaluokta 教堂</b> · 細小木屋 · 唯一一間 Sami 木教堂</li>
+          <li><b>Kiruna 大教堂</b> · 2025 整個搬遷 3 km · 必睇</li>
+          <li><b>LKAB 鐵礦坑</b> · 世界最大地下鐵礦 · 巴士 tour</li>
+        </ul>
+      </div>
+      <div class="ses-col reveal" style="--d:.06s">
+        <div class="icon">▲</div>
+        <h4>食咩 · Eat</h4>
+        <h5>最重要一日嘅食</h5>
+        <ul>
+          <li><b>Lap Dånalds @ Nikkaluokta</b> · 馴鹿 burger 175 SEK · 必試</li>
+          <li><b>Kungsleden 雲莓 cake</b> @ Camp Ripan · 雪糕 + 雲莓</li>
+          <li><b>Sami fine dining</b> · Camp Ripan 695 SEK · 馴鹿 carpaccio + 凍 berry 湯</li>
+          <li><b>SJ 夜車 minibar</b> · Norrlands 啤酒 75 SEK · 三文魚三文治</li>
+        </ul>
+      </div>
+      <div class="ses-col reveal" style="--d:.12s">
+        <div class="icon">⌂</div>
+        <h4>訓邊 · Sleep</h4>
+        <h5>夜火車 sleeper</h5>
+        <ul>
+          <li><b>SJ Night Train 91</b> · Kiruna 21:30 → Stockholm 09:30</li>
+          <li><b>2-bunk sleeper</b> 950 SEK · 含 sheet + 水</li>
+          <li><b>或者 stay Kiruna 一晚</b> · Scandic Ferrum 1,200 SEK · 翌朝飛機返</li>
+          <li><b>Camp Ripan cabin</b> · 1,650 SEK · Sami 風</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gallery reveal">
+      <div class="photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1605804838675-5b0f6fd68b72?w=1400&q=75&auto=format&fit=crop" alt="Lake area"/>
+        <div class="photo-label">Láddjujávri</div>
+        <div class="photo-credit">CARSTEN CARLSSON · UNSPLASH</div>
+      </div>
+      <div class="photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1576253689648-7fdcbd464dff?w=1000&q=75&auto=format&fit=crop" alt="Sami land"/>
+        <div class="photo-label">Sami land</div>
+      </div>
+      <div class="photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1512236253181-a8038d12f617?w=1000&q=75&auto=format&fit=crop" alt="Bus point"/>
+        <div class="photo-label">End point</div>
+      </div>
+    </div>
+
+    <div class="notes-grid">
+      <div class="note reveal">
+        <h6>⏰ 11:55 巴士</h6>
+        <p><b>絕對唔好錯過呢班</b> · 下班 14:45 太晏接唔到夜火車。如果落雨或者腳痛,踩 boat shuttle 慳 6 km。<b>plan 5:30 起 = 6:30 出 = 11:00 到</b>。</p>
+      </div>
+      <div class="note reveal" style="--d:.06s">
+        <h6>⛴ Boat shuttle</h6>
+        <p><b>Enoks boat</b> · 250 SEK · Láddjujávri 湖中間 → 湖尾。一鐘一班,9 am–6 pm。<b>cash only 或者 Swish</b>。建議現場買飛。</p>
+      </div>
+      <div class="note reveal">
+        <h6>🚌 Bus booking</h6>
+        <p>Nikkaluoktaexpressen · 175 SEK · 可以網上預訂或者現場買。Kiruna 巴士站係市中心,步行 5 min 去火車站。</p>
+      </div>
+      <div class="note reveal" style="--d:.06s">
+        <h6>🎉 Reward</h6>
+        <p>Camp Ripan 嘅 <b>Sauna world</b> · 6 個唔同 sauna + 室外湯 + 冰浴 · 220 SEK · 6 pm–10 pm。完成 113 km 之後最後嘅獎勵。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Site footer -->
+<footer class="site-footer dark" data-screen-label="06 Footer">
+  <div class="container">
+    <div class="ftbar">
+      <h2 class="ttl">繼續睇<span class="dot">.</span></h2>
+      <nav>
+        <a href="../index.html">← Overview</a>
+        <a href="kebnekaise.html">Kebnekaise →</a>
+        <a href="logistics.html">Logistics →</a>
+        <a href="huts.html">Huts →</a>
+      </nav>
+    </div>
+    <div class="ftcredits">
+      <span>2026 · FIELD JOURNAL NO. 01</span>
+      <span>NG CHO YIN · 吳祖言</span>
+      <span>HK Departure</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Tweaks panel (shared markup) -->
+<div id="tweaks-panel" role="dialog" aria-label="Tweaks">
+  <header>
+    <div class="ttl">⚑ Tweaks</div>
+    <button id="tw-close" aria-label="Close tweaks">✕</button>
+  </header>
+  <div class="tw-section"><label>Accent · 強調色</label>
+    <div class="tw-radio" data-key="accent">
+      <button data-val="rust">Rust</button><button data-val="amber">Amber</button>
+      <button data-val="moss">Moss</button><button data-val="ice">Ice</button>
+    </div></div>
+  <div class="tw-section"><label>Display Font · 標題字</label>
+    <div class="tw-radio" data-key="display">
+      <button data-val="fraunces">Fraunces</button>
+      <button data-val="cormorant">Cormorant</button>
+      <button data-val="instrument">Instrument</button>
+    </div></div>
+  <div class="tw-section"><label>Grain · 紙紋</label>
+    <div class="tw-slider"><input type="range" id="tw-grain" min="0" max="0.3" step="0.01" />
+      <div class="val" id="tw-grain-val">0.12</div></div></div>
+  <div class="tw-section"><label>Paper · 底色</label>
+    <div class="tw-radio" data-key="paper">
+      <button data-val="warm">Warm</button><button data-val="cool">Cool</button>
+      <button data-val="bone">Bone</button>
+    </div></div>
+</div>
+
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="../assets/site.js"></script>
+
+<script>
+/* Day mini-maps */
+const DAY_ROUTES = {
+  d1: { wps: [
+    {n:"Abisko", c:[68.3501,18.7791], t:"start"},
+    {n:"Abiskojaure", c:[68.2342,18.6391], t:"hut"},
+    {n:"Alesjaure", c:[68.1117,18.4767], t:"end"},
+  ]},
+  d2: { wps: [
+    {n:"Alesjaure", c:[68.1117,18.4767], t:"start"},
+    {n:"Tjäktja", c:[68.0033,18.5547], t:"hut"},
+    {n:"Tjäktja Pass 1150m", c:[67.9650,18.5680], t:"pass"},
+    {n:"Sälka", c:[67.9217,18.6122], t:"end"},
+  ]},
+  d3: { wps: [
+    {n:"Sälka", c:[67.9217,18.6122], t:"start"},
+    {n:"Singi", c:[67.8631,18.7619], t:"hut"},
+    {n:"Kebnekaise Fjällstation", c:[67.9039,18.6617], t:"end"},
+  ]},
+  d4: { wps: [
+    {n:"Kebnekaise", c:[67.9039,18.6617], t:"start"},
+    {n:"Láddjujávri", c:[67.8732,18.8431], t:"hut"},
+    {n:"Nikkaluokta", c:[67.8500,19.0167], t:"end"},
+  ]},
+};
+
+function dotIcon(t) {
+  return L.divIcon({
+    className: "",
+    html: `<div style="width:${t==='end'||t==='start'?14:10}px;height:${t==='end'||t==='start'?14:10}px;border-radius:50%;background:${t==='pass'?'#A6502E':t==='end'||t==='start'?'#14171C':'#F5F0E4'};border:2px solid ${t==='pass'?'#F5F0E4':'#A6502E'};"></div>`,
+    iconSize: [14,14], iconAnchor: [7,7],
+  });
+}
+
+for (const [id, day] of Object.entries(DAY_ROUTES)) {
+  const elId = "map-" + id;
+  const el = document.getElementById(elId);
+  if (!el) continue;
+  const m = L.map(el, { scrollWheelZoom: false, zoomControl: false, attributionControl: false });
+  L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", { maxZoom: 14 }).addTo(m);
+  const coords = day.wps.map(w => w.c);
+  L.polyline(coords, { color: "#A6502E", weight: 3, opacity: 0.95, dashArray: "8 6" }).addTo(m);
+  day.wps.forEach(w => {
+    L.marker(w.c, { icon: dotIcon(w.t) }).addTo(m).bindTooltip(w.n, { permanent: false });
+  });
+  m.fitBounds(L.latLngBounds(coords).pad(0.2));
+  setTimeout(() => m.invalidateSize(), 100);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light only" />
+<meta name="theme-color" content="#F5F0E4" />
+<title>Logistics · 出發前 setup · Kungsleden 北段 · 國王小徑</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/site.css" />
+
+<style>
+.block {
+  padding: clamp(56px, 8vw, 96px) 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.block.dark { background: var(--midnight); color: var(--paper); border-bottom: none; }
+.block.dark .eyebrow, .block.dark .mono { color: rgba(245,240,228,0.55); }
+.block.dark .rule { background: var(--line-dark); }
+
+.block-head h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: clamp(36px, 5.5vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin: 0 0 16px;
+}
+.block-head h2 em { font-style: italic; font-weight: 350; color: var(--rust); }
+.block.dark .block-head h2 em { color: var(--amber); }
+.block-head p {
+  margin: 0 0 36px;
+  font-size: clamp(16px, 1.4vw, 18px);
+  max-width: 62ch;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.block.dark .block-head p { color: rgba(245,240,228,0.82); }
+
+/* Flight route diagram */
+.flight {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border: 1px solid var(--line-dark);
+  border-radius: 2px;
+  background: rgba(245,240,228,0.04);
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+.leg {
+  display: grid;
+  grid-template-columns: 90px 1fr 90px;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line-dark-soft);
+}
+.leg:last-child { border-bottom: none; }
+.leg .airport {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  line-height: 1;
+}
+.leg .airport small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,240,228,0.6);
+  margin-top: 6px;
+  font-weight: 500;
+}
+.leg .arrow {
+  flex: 1;
+  position: relative;
+  height: 26px;
+}
+.leg .arrow svg { width: 100%; height: 100%; }
+.leg .arrow .info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  line-height: 1.6;
+  text-align: center;
+}
+.leg .arrow .info b { font-weight: 600; color: var(--paper); }
+.leg.right .airport { text-align: right; }
+
+/* Setup timeline */
+.setup {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--line);
+}
+.task {
+  display: grid;
+  grid-template-columns: 160px 1fr 180px;
+  gap: 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.task .when {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+  padding-top: 6px;
+}
+.task .when small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  font-weight: 500;
+  margin-top: 6px;
+}
+.task .body h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+.task .body p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.task .body ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex; flex-direction: column;
+  gap: 6px;
+}
+.task .body ul li {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 8px;
+}
+.task .body ul li::before { content: "·"; color: var(--rust); font-weight: 700; font-size: 18px; line-height: 1.1; }
+.task .body ul li b { color: var(--ink); font-weight: 600; }
+.task .pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--ink-muted);
+  margin-right: 6px;
+  margin-bottom: 6px;
+  background: var(--paper-alt);
+}
+.task .pill.rust { background: var(--rust); color: var(--paper); border-color: var(--rust); }
+.task .pill.amber { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.task .cost {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--rust);
+}
+.task .cost small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 4px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* Power bank callout */
+.callout {
+  border: 1px solid var(--line);
+  background: var(--paper-alt);
+  padding: clamp(24px, 3vw, 36px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 48px);
+  border-radius: 2px;
+  align-items: start;
+  margin-top: 28px;
+}
+.block.dark .callout { background: rgba(245,240,228,0.04); border-color: var(--line-dark); }
+.callout .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.block.dark .callout .label { color: var(--amber); }
+.callout h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: clamp(24px, 2.5vw, 34px);
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+  line-height: 1.05;
+}
+.callout p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+.block.dark .callout p { color: rgba(245,240,228,0.82); }
+.callout p b { color: var(--ink); font-weight: 600; }
+.block.dark .callout p b { color: var(--paper); }
+
+.calc {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+}
+.block.dark .calc { border-top-color: var(--line-dark); }
+.calc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  align-items: baseline;
+}
+.block.dark .calc-row { border-bottom-color: var(--line-dark-soft); }
+.calc-row:last-child { border-bottom: none; }
+.calc-row .k { color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.16em; font-size: 10.5px; }
+.block.dark .calc-row .k { color: rgba(245,240,228,0.55); }
+.calc-row .v {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  text-align: right;
+}
+.calc-row .v small {
+  display: inline;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  margin-left: 6px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.block.dark .calc-row .v small { color: rgba(245,240,228,0.55); }
+.calc-row.ok .v { color: var(--moss); }
+.calc-row.fail .v { color: var(--rust); }
+
+/* Power bank rules grid */
+.airline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--line-dark);
+  margin-top: 18px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.airline {
+  padding: 18px 16px;
+  border-right: 1px solid var(--line-dark-soft);
+  display: flex; flex-direction: column;
+  gap: 8px;
+}
+.airline:last-child { border-right: none; }
+.airline .a-name {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: -0.005em;
+  color: var(--paper);
+  line-height: 1.1;
+}
+.airline .a-cap {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  font-weight: 600;
+}
+.airline .a-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(245,240,228,0.7);
+}
+.airline .a-status {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--moss);
+  font-weight: 600;
+}
+
+/* Cash strategy table */
+.cash-table {
+  display: grid;
+  grid-template-columns: 1fr 100px 1fr;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--paper);
+  margin-top: 12px;
+}
+.cash-table .h {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.cash-table .c {
+  padding: 14px 16px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.cash-table .c.amt {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--rust);
+  text-align: center;
+}
+.cash-table .c.amt b { font-style: italic; }
+
+/* App row */
+.apps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+.app {
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform .25s, border-color .25s;
+}
+.app:hover { transform: translateY(-3px); border-color: var(--rust); }
+.app .glyph {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  margin-bottom: 4px;
+}
+.app .name {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: -0.005em;
+}
+.app .role {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+}
+.app .note { font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+
+@media (max-width: 900px) {
+  .leg { grid-template-columns: 80px 1fr 80px; padding: 18px 18px; gap: 14px; }
+  .leg .airport { font-size: 26px; }
+  .task { grid-template-columns: 1fr; gap: 12px; }
+  .task .cost { text-align: left; }
+  .callout { grid-template-columns: 1fr; }
+  .airline-grid { grid-template-columns: 1fr 1fr; }
+  .airline:nth-child(2) { border-right: none; }
+  .airline:nth-child(n+3) { border-top: 1px solid var(--line-dark-soft); }
+  .cash-table { grid-template-columns: 1fr; }
+  .cash-table .h, .cash-table .c.amt { display: block; }
+  .apps { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top nav -->
+<div class="topstrip">
+  <div class="topstrip-inner">
+    <a href="../index.html" class="brand"><span class="dot"></span>FIELD JOURNAL · NO.01</a>
+    <nav>
+      <a href="../index.html">Overview</a>
+      <a href="route.html">Route</a>
+      <a href="kebnekaise.html">Kebnekaise</a>
+      <a href="logistics.html" class="active">Logistics</a>
+      <a href="huts.html">Huts</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Header -->
+<section class="page-head" data-screen-label="01 Logistics Head">
+  <div class="container">
+    <div class="crumb">
+      <a href="../index.html">Field Journal</a>
+      <span class="sep">/</span>
+      <span class="now">Logistics · 出發前 setup</span>
+    </div>
+    <h1 class="page-title reveal">Setup<em>.</em></h1>
+    <p class="page-sub reveal" style="--d:.1s">
+      由香港出發。Hong Kong → Helsinki → Stockholm → Kiruna → Abisko · 大約 18 小時飛 + 12 小時火車。
+      下面係由本週開始到 6 月 21 出發嘅 setup 清單 — 機票、簽證、保險、SIM、現金、
+      行動電源、文件、應用程式,逐樣搞掂佢。
+    </p>
+    <div class="page-meta reveal" style="--d:.18s">
+      <div class="cell"><div class="k">From</div><div class="v">HKG · 香港</div></div>
+      <div class="cell"><div class="k">Total travel</div><div class="v">~ 30 h</div></div>
+      <div class="cell"><div class="k">Time zone</div><div class="v">HK −6 h</div></div>
+      <div class="cell"><div class="k">Visa</div><div class="v">免簽 90 d</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Flight routing (DARK)                                                   -->
+<!-- ====================================================================== -->
+<section class="block dark" data-screen-label="02 Flights">
+  <div class="container">
+    <div class="block-head">
+      <div class="section-head reveal">
+        <span class="mono">§ 01</span><span class="rule"></span><span class="mono">Flights · 機票路線</span>
+      </div>
+      <h2 class="reveal">香港 <em>→ 北極圈</em></h2>
+      <p class="reveal" style="--d:.05s">
+        無 direct flight。最穩定 = Finnair HKG→HEL→ARN→KRN (one-stop, 同一個 ticket)。
+        最平 = Cathay 經 LHR 或者 Lufthansa 經 FRA · 但行李 risk 高。
+        Kiruna 一日 2 班內陸機 + 夜火車。
+      </p>
+    </div>
+
+    <div class="flight">
+      <div class="leg">
+        <div class="airport">HKG<small>香港</small></div>
+        <div class="arrow">
+          <svg viewBox="0 0 200 26"><line x1="2" y1="13" x2="195" y2="13" stroke="#E89F3B" stroke-width="1.5" stroke-dasharray="6 5"/><polygon points="195,13 188,9 188,17" fill="#E89F3B"/></svg>
+          <div class="info"><b>Finnair AY100</b><span>10h 30m · ~ HKD 7,200</span></div>
+        </div>
+        <div class="airport right">HEL<small>Helsinki</small></div>
+      </div>
+      <div class="leg">
+        <div class="airport">HEL<small>Helsinki</small></div>
+        <div class="arrow">
+          <svg viewBox="0 0 200 26"><line x1="2" y1="13" x2="195" y2="13" stroke="#E89F3B" stroke-width="1.5" stroke-dasharray="6 5"/><polygon points="195,13 188,9 188,17" fill="#E89F3B"/></svg>
+          <div class="info"><b>Finnair AY911</b><span>1h · ~ HKD 1,100</span></div>
+        </div>
+        <div class="airport right">ARN<small>Stockholm</small></div>
+      </div>
+      <div class="leg">
+        <div class="airport">ARN<small>Stockholm</small></div>
+        <div class="arrow">
+          <svg viewBox="0 0 200 26"><line x1="2" y1="13" x2="195" y2="13" stroke="#E89F3B" stroke-width="1.5" stroke-dasharray="6 5"/><polygon points="195,13 188,9 188,17" fill="#E89F3B"/></svg>
+          <div class="info"><b>SAS SK1024 · 內陸</b><span>1h 30m · ~ HKD 1,400</span></div>
+        </div>
+        <div class="airport right">KRN<small>Kiruna</small></div>
+      </div>
+      <div class="leg">
+        <div class="airport">KRN<small>Kiruna</small></div>
+        <div class="arrow">
+          <svg viewBox="0 0 200 26"><line x1="2" y1="13" x2="195" y2="13" stroke="#A6502E" stroke-width="1.5" stroke-dasharray="2 4"/></svg>
+          <div class="info"><b>SJ Train 95</b><span>1h 30m · ~ HKD 240</span></div>
+        </div>
+        <div class="airport right">ABK<small>Abisko</small></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div>
+        <div class="label">★ Recommended Option</div>
+        <h3>Finnair single-ticket · HKG → KRN</h3>
+        <p><b>HKD ~ 9,700 round-trip</b> · 行李 once-checked all-way · 出 baggage delay claim 都係 Finnair 一條龍 · 出 Schengen 過境 HEL 簡單。</p>
+        <p><b>Alternative · LHR via Cathay</b> + 自己接 SAS · 平 HKD ~ 1,500 但要重新 check-in 行李。如果行李遲到 → trip 報銷。<b>唔建議</b>。</p>
+      </div>
+      <div>
+        <div class="label">Backup · Train from Stockholm</div>
+        <h3>SJ Night Train 92 · ARN → Abisko</h3>
+        <p>如果 SAS 入 Kiruna 嘅機 cancel,可以 fall-back 搭夜火車。<b>Stockholm Central 18:11 → Abisko 11:51 翌日</b> · 17h 40m · 950 SEK sleeper。永晝下夜火車過 Arctic Circle,儀式感爆棚。</p>
+        <p><b>Tip</b> · 5 月 19 前 book SJ 拎 <b>15% 暑期會員折扣</b> (Mer Värd för pengarna)。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Setup timeline (LIGHT)                                                  -->
+<!-- ====================================================================== -->
+<section class="block" data-screen-label="03 Setup">
+  <div class="container">
+    <div class="block-head">
+      <div class="section-head reveal">
+        <span class="mono">§ 02</span><span class="rule"></span><span class="mono">Pre-trip · 出發前</span>
+      </div>
+      <h2 class="reveal">幾時 <em>book 乜.</em></h2>
+      <p class="reveal" style="--d:.05s">
+        由本週開始 (5 月中) 倒數到 6 月 21 起飛。優先做機票同 STF 山屋會員 — 山屋每年 5 月開放預訂,
+        熱門日子幾日內 full。
+      </p>
+    </div>
+
+    <div class="setup">
+
+      <article class="task reveal">
+        <div class="when">本週<small>5月12–18日</small></div>
+        <div class="body">
+          <h3>① 訂機票 + 入 STF Youth 會籍</h3>
+          <p>呢兩樣同步做 — 因為山屋預訂要 STF 會員號。Finnair 提早 30 日,SEK 升等多。STF Youth 26 歲以下平,普通會員 425 SEK。</p>
+          <ul>
+            <li><b>Finnair AY100 round-trip HKG ↔ HEL</b>(直飛 10 h)</li>
+            <li><b>SAS HEL→ARN→KRN</b>(同一 PNR · checked through)</li>
+            <li><b>STF Youth Membership</b> @ swedishtouristassociation.com · 一年 195 SEK</li>
+            <li>網上 wallet 截圖一份,紙質卡 7 日後到 — 用會員號可以即時 book</li>
+          </ul>
+        </div>
+        <div class="cost">HKD ~ 10k<small>· Flights + 200 SEK Member</small></div>
+      </article>
+
+      <article class="task reveal">
+        <div class="when">5月19 前<small>1 週內</small></div>
+        <div class="body">
+          <h3>② SJ 火車 (Kiruna ↔ Stockholm)</h3>
+          <p>Backup 嘅夜火車。<b>5 月 19 前 book 拎 15% 暑期會員折扣</b> (Mer Värd för pengarna)。</p>
+          <ul>
+            <li><b>SJ 92 · Kiruna → Stockholm</b> · 6/25 21:30 → 6/26 09:30 · 2-bunk sleeper</li>
+            <li>網上 sj.se · 用 Visa / Mastercard 直接結 SEK</li>
+            <li>飛係<b>退票費 100 SEK</b> 24 小時前可改</li>
+          </ul>
+        </div>
+        <div class="cost">SEK 950<small>· ~ HKD 700</small></div>
+      </article>
+
+      <article class="task reveal">
+        <div class="when">5月下旬<small>5月20–28日</small></div>
+        <div class="body">
+          <h3>③ STF 山屋 (5 晚) + Kebnekaise 房</h3>
+          <p>STF 山屋系統開放預訂後 24 小時內 book — 否則熱門 hut 滿。Alesjaure 同 Sälka 不能預訂 (first-come),其他要 book。</p>
+          <ul>
+            <li><b>Abisko Turiststation</b> · 6/21 · STF 會員 dorm 555 SEK</li>
+            <li><b>Kebnekaise Fjällstation · 雙人房</b> · 6/24 · 2,290 SEK / 晚 · 強烈推薦</li>
+            <li><b>Kebnekaise · summit guided tour</b> 6/25 · STF 會員 2,000 SEK 起 (見 <a href="kebnekaise.html">Kebnekaise 頁</a>)</li>
+            <li><b>Alesjaure / Sälka</b> · 唔需要 book · 行到先 check-in (絕對唔會滿)</li>
+          </ul>
+        </div>
+        <div class="cost">SEK ~ 4,300<small>· ~ HKD 3,200</small></div>
+      </article>
+
+      <article class="task reveal">
+        <div class="when">6月初<small>6月1–10日</small></div>
+        <div class="body">
+          <h3>④ Kiruna 酒店 + Nikkaluoktaexpressen 巴士</h3>
+          <p>由山下到 Kiruna 後嘅地方。Camp Ripan 有 sauna world、Sami 餐廳。</p>
+          <ul>
+            <li><b>Camp Ripan Sami cabin</b> · 6/25 · 1,650 SEK</li>
+            <li><b>Nikkaluoktaexpressen bus</b> · 6/25 11:55 · 175 SEK · 網上預訂</li>
+            <li>備 backup hotel · Scandic Ferrum 1,200 SEK 平啲</li>
+          </ul>
+        </div>
+        <div class="cost">SEK ~ 1,800<small>· ~ HKD 1,350</small></div>
+      </article>
+
+      <article class="task reveal">
+        <div class="when">6月初<small>同期</small></div>
+        <div class="body">
+          <h3>⑤ 旅遊保險 · 山地救援 + 直升機</h3>
+          <p><b>呢個係最重要嗰樣</b>。普通旅遊保唔 cover 山地救援 (mountain rescue) 同直升機 evacuation。瑞典山地救援唔 free。</p>
+          <ul>
+            <li><b>必要 cover</b> · Mountain rescue + helicopter evacuation 最少 HKD 500萬</li>
+            <li><b>必要 cover</b> · Trekking 至 2,500 m · 含 Kebnekaise summit (2,097 m)</li>
+            <li><b>推薦 HK 保</b> · World Nomads Explorer · AXA Annual Multi-Trip · Zurich Active Adventure</li>
+            <li>下載 PDF 過 phone offline + 印一份紙</li>
+          </ul>
+        </div>
+        <div class="cost">HKD ~ 600<small>· 14 日 single-trip</small></div>
+      </article>
+
+      <article class="task reveal">
+        <div class="when">6月中<small>出發前 1 週</small></div>
+        <div class="body">
+          <h3>⑥ 香港入齊裝備</h3>
+          <p>不要去到瑞典先買 — 瑞典 outdoor 鋪貴 30–50%,而且尺碼未必啱亞洲腳。<b>RC Outfitters (旺角) · Bird's Den (灣仔) · Patagonia 中環 store</b> 一次過 stock。</p>
+          <ul>
+            <li><b>絲質 sleeping liner</b> · Sea to Summit Reactor · HKD 480</li>
+            <li><b>頭網 + DEET 100 ml ×2</b> · Watson's / 萬寧亦有</li>
+            <li><b>眼罩</b>(永晝必備)+ 耳塞</li>
+            <li><b>登山杖</b> · Black Diamond 摺疊式 · HKD 850</li>
+            <li><b>GORE-TEX 3L shell</b> · 6 月山頂仍會 0°C 落雪</li>
+            <li><b>太陽眼鏡 Cat 3+</b> · 雪盲</li>
+          </ul>
+        </div>
+        <div class="cost">HKD ~ 3,500<small>· 缺乜補乜</small></div>
+      </article>
+
+      <article class="task reveal">
+        <div class="when">6月中<small>出發前 5 日</small></div>
+        <div class="body">
+          <h3>⑦ 銀行 / 卡 / 現金 / SIM</h3>
+          <p>瑞典基本上 cashless,但山屋同 Sami 村<b>仍然要現金</b>(尤其係 boat shuttle 同小食店)。預多啲現金,有 buffer。</p>
+          <ul>
+            <li><b>Wise multi-currency card</b> · 即時換 SEK · ATM 月免 HKD 1,000 提款</li>
+            <li><b>Revolut</b> 做 backup · 雙卡 in case 一張 frozen</li>
+            <li><b>香港換 3,000–5,000 SEK 現金</b> · 中環莊士敦或永隆銀行 (見下面詳解)</li>
+            <li><b>Telia / Tele2 SIM 卡</b> · ARN 機場 Pressbyrån 買 · 199 SEK · 30 GB</li>
+            <li>或者用 <b>HK 4G roaming · CSL 北歐 day pass HKD 50/日</b></li>
+          </ul>
+        </div>
+        <div class="cost">HKD ~ 3,000<small>· 現金 + SIM 估算</small></div>
+      </article>
+
+      <article class="task reveal">
+        <div class="when">6月18–20日<small>出發前 3 日</small></div>
+        <div class="body">
+          <h3>⑧ 文件 + 應用 + Notification</h3>
+          <p>所有電子文件 offline cache 過 phone · 加上紙質 backup。</p>
+          <ul>
+            <li><b>護照</b>(6 個月以上有效) · 簽證:免簽 90 日</li>
+            <li><b>STF 電子會員卡</b> · screenshot</li>
+            <li><b>山屋 booking confirmation</b> · 列印一份</li>
+            <li><b>旅遊保險 PDF</b> + emergency hotline 卡</li>
+            <li><b>Apps install</b> · Naturkartan · STF · BergenWeather · YR · Google Translate (Swedish offline) · Garmin Explore</li>
+            <li><b>緊急聯絡卡</b> · ICE contact · 寫死喺紙條放袋</li>
+          </ul>
+        </div>
+        <div class="cost">HKD 0<small>· 唔使錢嘅最重要</small></div>
+      </article>
+
+      <article class="task reveal">
+        <div class="when">6月21日<small>Day 0</small></div>
+        <div class="body">
+          <h3>⑨ 出發 · HKG 機場 12:00</h3>
+          <p>Finnair AY100 12:35 起飛 HKG → HEL · 到 HEL 大約 18:00 local · 過境買啤 + Marimekko · 21:00 AY911 to ARN · 22:30 抵 Stockholm。瞓 ARN 過境酒店 (Clarion Sign) 一晚 · 翌朝 SK1024 飛 KRN。</p>
+        </div>
+        <div class="cost">—<small>· The journey begins</small></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Power bank (DARK)                                                       -->
+<!-- ====================================================================== -->
+<section class="block dark" data-screen-label="04 Power Bank">
+  <div class="container">
+    <div class="block-head">
+      <div class="section-head reveal">
+        <span class="mono">§ 03</span><span class="rule"></span><span class="mono">Carry-on · 行動電源</span>
+      </div>
+      <h2 class="reveal">20,000 mAh <em>上唔上到飛機?</em></h2>
+      <p class="reveal" style="--d:.05s">
+        <b>答:可以,但只限 carry-on 隨身行李。</b>所有 lithium battery 禁 checked baggage。
+        關鍵唔係 mAh,係 <b>watt-hour (Wh)</b>。國際民航標準 (IATA) 100 Wh 以下唔需申報,
+        100–160 Wh 要 airline 批准,>160 Wh 禁帶。
+      </p>
+    </div>
+
+    <div class="callout">
+      <div>
+        <div class="label">★ Math · 計返一計</div>
+        <h3>20,000 mAh ≈ 74 Wh</h3>
+        <p>大部分手機行動電源係 <b>3.7 V (Li-ion 標準)</b>。計法:</p>
+        <p style="font-family: var(--font-mono); font-size: 13px; color: var(--amber);">
+          Wh = (mAh / 1000) × Voltage<br/>
+          Wh = (20000 / 1000) × 3.7<br/>
+          Wh = <b>74</b>
+        </p>
+        <p><b>74 Wh < 100 Wh limit</b> — 安全合法上機,carry-on。</p>
+        <p style="margin-top:14px;font-size:13px;color:rgba(245,240,228,0.65);">⚠ 注意:係<b>每件</b> 100 Wh,可以帶多隻 power bank;但 carry-on 總共最多 2 件 spare lithium battery。</p>
+      </div>
+      <div>
+        <div class="label">Spec sheet</div>
+        <div class="calc">
+          <div class="calc-row ok">
+            <span class="k">Anker 533 (10,000 mAh)</span>
+            <span class="v">37<small>Wh · OK</small></span>
+          </div>
+          <div class="calc-row ok">
+            <span class="k">Anker Prime 20,000</span>
+            <span class="v">74<small>Wh · OK</small></span>
+          </div>
+          <div class="calc-row ok">
+            <span class="k">Anker 737 (24,000)</span>
+            <span class="v">96<small>Wh · OK 邊緣</small></span>
+          </div>
+          <div class="calc-row fail">
+            <span class="k">Anker 757 (43,200)</span>
+            <span class="v">160<small>Wh · 禁</small></span>
+          </div>
+          <div class="calc-row fail">
+            <span class="k">Jackery 240 portable</span>
+            <span class="v">240<small>Wh · 禁</small></span>
+          </div>
+        </div>
+        <p style="font-size:12px;color:rgba(245,240,228,0.6);margin-top:14px;font-family:var(--font-mono);letter-spacing:0.08em;">★ Tip · 揀有印 Wh 標示嘅型號 · 唔好淨睇 mAh</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:36px;">
+      <div class="mono" style="color: var(--amber); margin-bottom: 12px; font-weight: 600; letter-spacing: 0.18em;">★ 航空公司具體規定</div>
+      <div class="airline-grid">
+        <div class="airline">
+          <div class="a-name">Finnair</div>
+          <div class="a-cap">≤ 100 Wh · 唔限件數</div>
+          <div class="a-note">100–160 Wh 要事先批准 · 線上申報 24 小時前。</div>
+          <div class="a-status">★ 你坐</div>
+        </div>
+        <div class="airline">
+          <div class="a-name">Cathay</div>
+          <div class="a-cap">≤ 100 Wh · 最多 2 件</div>
+          <div class="a-note">大于 100Wh 完全禁。Carry-on only。</div>
+          <div class="a-status">Backup OK</div>
+        </div>
+        <div class="airline">
+          <div class="a-name">SAS</div>
+          <div class="a-cap">≤ 100 Wh · 最多 2 件</div>
+          <div class="a-note">短途內陸機亦執行相同規則。</div>
+          <div class="a-status">★ 內陸 OK</div>
+        </div>
+        <div class="airline">
+          <div class="a-name">HK Express</div>
+          <div class="a-cap">≤ 100 Wh · 最多 2 件</div>
+          <div class="a-note">2025 中起 require 加 individual insulation。</div>
+          <div class="a-status">N/A 你唔坐</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top: 32px;">
+      <div>
+        <div class="label">⚠ Common mistakes</div>
+        <h3>大家會錯嘅嘢</h3>
+        <p><b>① 唔好 check-in 行李攜帶 power bank</b> · 即使 100 Wh 以下都禁。發現會被沒收 + 罰款 ~ HKD 5,000 + 可能誤飛機。</p>
+        <p><b>② 拆開螢光標貼:</b>有啲 power bank 標籤被 sticker 蓋住,過機 X-ray 會被 hold。事先撕走包裝。</p>
+        <p><b>③ 包獨立:</b>HK Express 同部分廉航 require 將電池放透明 zip lock。<b>準備一個 ziplock 袋。</b></p>
+      </div>
+      <div>
+        <div class="label">★ Recommendation</div>
+        <h3>實際買咩</h3>
+        <p><b>主力 · Anker Prime 20,000 mAh (74 Wh)</b> · HKD 749 · 100W output · 4 日 hike 充手機 + GPS 6–8 次。</p>
+        <p><b>Backup · Anker Nano 10,000 mAh</b> · HKD 299 · 細部頭一個 backup。</p>
+        <p><b>Total weight</b> · ~ 600 g · 唔重。日頭可以邊行邊太陽充。</p>
+        <p style="margin-top:14px; font-size:13px;color: rgba(245,240,228,0.6);">山屋 sauna 後一般有少量充電 socket,但唔好 rely · 5 個人爭一個 socket。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Cash strategy (LIGHT)                                                   -->
+<!-- ====================================================================== -->
+<section class="block" data-screen-label="05 Cash">
+  <div class="container">
+    <div class="block-head">
+      <div class="section-head reveal">
+        <span class="mono">§ 04</span><span class="rule"></span><span class="mono">SEK · 現金策略</span>
+      </div>
+      <h2 class="reveal">帶幾多 <em>現金?</em></h2>
+      <p class="reveal" style="--d:.05s">
+        瑞典市區好 cashless,但<b>山屋深處同 Sami 村</b>嘅嘢未必收卡。
+        Sälka shop · 部分 boat shuttle · Sami burger 店 · sauna 收費 · 應急
+        都可能要現金。<b>SEK 500 太少,起碼 3,000 SEK,推薦 5,000 SEK 做 buffer。</b>
+      </p>
+    </div>
+
+    <div class="callout reveal">
+      <div>
+        <div class="label">★ Recommendation</div>
+        <h3>HKD ~ 4,000 換 5,000 SEK</h3>
+        <p>呢個係 sweet spot · 夠用之餘唔多到要擔心。匯率 6 月 2026 約 1.0 SEK = 0.78 HKD (波動 ±5%)。</p>
+        <p><b>換邊度?</b><br/>
+        ① <b>中環莊士敦</b> · 銀行外好 rate · 0.5% 手續 · 但要訂貨等 1–2 日<br/>
+        ② <b>永隆銀行九龍分行</b> · 帳戶客戶免手續費 · 任 rate<br/>
+        ③ <b>ARN 機場 Forex</b> · rate 衰 8–10% · 緊急用<br/>
+        ④ <b>ATM 攞</b> · Wise card 月免 HKD 1,000 提款 fee</p>
+      </div>
+      <div>
+        <div class="label">⚠ Why not less</div>
+        <h3>SEK 500 唔夠用</h3>
+        <p>500 SEK ≈ 4 杯咖啡 · 半餐 hut 晚餐 · 唔夠 buffer。<b>實際上山屋現金支出明細:</b></p>
+        <div class="calc" style="border-top:1px solid var(--line); margin-top:14px;">
+          <div class="calc-row"><span class="k">Alesjaure sauna</span><span class="v">90<small>SEK</small></span></div>
+          <div class="calc-row"><span class="k">Sälka sauna</span><span class="v">90<small>SEK</small></span></div>
+          <div class="calc-row"><span class="k">Hut shop snacks (×4)</span><span class="v">400<small>SEK</small></span></div>
+          <div class="calc-row"><span class="k">Boat Alesjaure</span><span class="v">500<small>SEK</small></span></div>
+          <div class="calc-row"><span class="k">Boat Láddjujávri</span><span class="v">250<small>SEK</small></span></div>
+          <div class="calc-row"><span class="k">Lap Dånalds burger</span><span class="v">175<small>SEK</small></span></div>
+          <div class="calc-row"><span class="k">Emergency / tips</span><span class="v">500<small>SEK</small></span></div>
+        </div>
+        <p style="margin-top:14px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--rust);font-weight:600;">★ MIN 2,000 SEK · ROOMY 5,000 SEK</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top: 32px;">
+      <div class="mono" style="margin-bottom: 12px; font-weight: 600;">★ 現金分配 (5,000 SEK)</div>
+      <div class="cash-table">
+        <div class="h">用途</div>
+        <div class="h" style="text-align:center;">金額</div>
+        <div class="h">點儲</div>
+
+        <div class="c">日常 hut shop / sauna / boat<br/><small style="color:var(--ink-muted)">需要時即攞</small></div>
+        <div class="c amt">2,500 <b>SEK</b></div>
+        <div class="c">分散 4 個地方 · 銀包 1,000 · 行李 1,000 · 護照夾 500</div>
+
+        <div class="c">Emergency cash<br/><small style="color:var(--ink-muted)">直升機救援費用 deposit · ATM 壞</small></div>
+        <div class="c amt">2,000 <b>SEK</b></div>
+        <div class="c">背包暗格藏好 · 200 SEK note ×10 為主</div>
+
+        <div class="c">Day 4 收尾<br/><small style="color:var(--ink-muted)">Sami burger · Kiruna 餐廳 tip · 火車 minibar</small></div>
+        <div class="c amt">500 <b>SEK</b></div>
+        <div class="c">最後一日支出 · 用晒最好</div>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top: 32px;">
+      <div>
+        <div class="label">💳 Cards</div>
+        <h3>Wise + Revolut 雙卡</h3>
+        <p><b>主卡 · Wise multi-currency</b> · 入 HKD 即時換 SEK · 真實中間價 · 月免 HKD 1,000 ATM 提款 · 上山屋餐廳 / 火車 / 巴士全用。</p>
+        <p><b>備卡 · Revolut</b> · 信用卡同 debit 都拎 · 用 emergency · in case Wise 被 frozen。</p>
+        <p><b>HSBC 香港 Visa</b> 作為第三備卡 · 但 foreign transaction fee 1.95% · 平時唔用。</p>
+        <p style="margin-top:14px;font-size:12.5px;color:var(--ink-muted);">★ 出發前一星期 notify 銀行 'travel to Sweden 6/22–6/27',否則第一次刷可能被 fraud-block。</p>
+      </div>
+      <div>
+        <div class="label">📡 SIM Card</div>
+        <h3>Telia 或 Tele2 prepaid</h3>
+        <p><b>Telia · 北歐 4G 最廣覆蓋</b> · 199 SEK · 30 GB · 14 日 · Kiruna 7-Eleven 同 ARN Pressbyrån 有得買。</p>
+        <p><b>覆蓋實況:</b>Abisko / Kebnekaise / Kiruna 全有訊號;Alesjaure / Sälka / Singi <b>無</b>;Tjäktja Pass <b>無</b>。</p>
+        <p><b>HK CSL 北歐漫遊</b> · 平均 HKD 50/日 · 共 HKD 700 · 平過 buy SIM,但<b>實際信號弱啲</b>。如果你<b>頭兩日就會去 hut</b>,bet 唔好 — 用本地 SIM 穩。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- Apps (DARK)                                                             -->
+<!-- ====================================================================== -->
+<section class="block dark" data-screen-label="06 Apps">
+  <div class="container">
+    <div class="block-head">
+      <div class="section-head reveal">
+        <span class="mono">§ 05</span><span class="rule"></span><span class="mono">Apps · 落電話</span>
+      </div>
+      <h2 class="reveal">出發前裝定 <em>呢 8 個.</em></h2>
+      <p class="reveal" style="--d:.05s">所有 offline 地圖 / 翻譯 / 路書 出發前下載齊,落咗山就用唔到 internet。</p>
+    </div>
+
+    <div class="apps">
+      <a class="app" href="https://www.naturkartan.se/" target="_blank" rel="noopener" style="background: rgba(245,240,228,0.05); border-color: var(--line-dark); color: var(--paper);">
+        <div class="glyph">N</div>
+        <div class="role">★ Map · 必裝</div>
+        <div class="name">Naturkartan</div>
+        <div class="note" style="color: rgba(245,240,228,0.7);">瑞典官方 outdoor map · Kungsleden 詳細路書 · offline download · 山屋同水源 marker</div>
+      </a>
+      <a class="app" href="https://www.swedishtouristassociation.com/" target="_blank" rel="noopener" style="background: rgba(245,240,228,0.05); border-color: var(--line-dark); color: var(--paper);">
+        <div class="glyph">★</div>
+        <div class="role">★ Booking</div>
+        <div class="name">STF App</div>
+        <div class="note" style="color: rgba(245,240,228,0.7);">山屋預訂 · 會員 ID · 房卡 · 路況 alert</div>
+      </a>
+      <a class="app" href="https://www.yr.no" target="_blank" rel="noopener" style="background: rgba(245,240,228,0.05); border-color: var(--line-dark); color: var(--paper);">
+        <div class="glyph">Y</div>
+        <div class="role">★ Weather</div>
+        <div class="name">YR · Norway</div>
+        <div class="note" style="color: rgba(245,240,228,0.7);">挪威氣象局 · Lapland 最準 · 6-day forecast + wind/precipitation</div>
+      </a>
+      <a class="app" href="https://www.garmin.com/explore/" target="_blank" rel="noopener" style="background: rgba(245,240,228,0.05); border-color: var(--line-dark); color: var(--paper);">
+        <div class="glyph">G</div>
+        <div class="role">★ GPS</div>
+        <div class="name">Garmin Explore</div>
+        <div class="note" style="color: rgba(245,240,228,0.7);">配 inReach Mini SOS · sync 路線 · 親人 follow 位置</div>
+      </a>
+      <a class="app" href="https://www.sj.se/en" target="_blank" rel="noopener" style="background: rgba(245,240,228,0.05); border-color: var(--line-dark); color: var(--paper);">
+        <div class="glyph">SJ</div>
+        <div class="role">Transport</div>
+        <div class="name">SJ Trains</div>
+        <div class="note" style="color: rgba(245,240,228,0.7);">瑞典國鐵 · 票 + 班次 + 月台 · offline ticket</div>
+      </a>
+      <a class="app" href="https://translate.google.com" target="_blank" rel="noopener" style="background: rgba(245,240,228,0.05); border-color: var(--line-dark); color: var(--paper);">
+        <div class="glyph">G</div>
+        <div class="role">Translate</div>
+        <div class="name">Google Translate</div>
+        <div class="note" style="color: rgba(245,240,228,0.7);">下載 Swedish offline pack · camera mode 翻 menu</div>
+      </a>
+      <a class="app" href="#" style="background: rgba(245,240,228,0.05); border-color: var(--line-dark); color: var(--paper);">
+        <div class="glyph">W</div>
+        <div class="role">FX</div>
+        <div class="name">Wise</div>
+        <div class="note" style="color: rgba(245,240,228,0.7);">SEK 卡 · ATM 提款 · 真實匯率 · 即時 notification</div>
+      </a>
+      <a class="app" href="#" style="background: rgba(245,240,228,0.05); border-color: var(--line-dark); color: var(--paper);">
+        <div class="glyph">S</div>
+        <div class="role">Pay</div>
+        <div class="name">Swish</div>
+        <div class="note" style="color: rgba(245,240,228,0.7);">瑞典手機付款(部分 boat / Sami 鋪用)· 開唔到亦冇所謂 · 有現金即可</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer dark">
+  <div class="container">
+    <div class="ftbar">
+      <h2 class="ttl">繼續睇<span class="dot">.</span></h2>
+      <nav>
+        <a href="../index.html">← Overview</a>
+        <a href="route.html">Route →</a>
+        <a href="kebnekaise.html">Kebnekaise →</a>
+        <a href="huts.html">Huts →</a>
+      </nav>
+    </div>
+    <div class="ftcredits">
+      <span>2026 · FIELD JOURNAL NO. 01</span>
+      <span>NG CHO YIN · 吳祖言</span>
+      <span>HK Departure</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Tweaks -->
+<div id="tweaks-panel" role="dialog" aria-label="Tweaks">
+  <header><div class="ttl">⚑ Tweaks</div><button id="tw-close">✕</button></header>
+  <div class="tw-section"><label>Accent · 強調色</label>
+    <div class="tw-radio" data-key="accent">
+      <button data-val="rust">Rust</button><button data-val="amber">Amber</button>
+      <button data-val="moss">Moss</button><button data-val="ice">Ice</button></div></div>
+  <div class="tw-section"><label>Display Font · 標題字</label>
+    <div class="tw-radio" data-key="display">
+      <button data-val="fraunces">Fraunces</button>
+      <button data-val="cormorant">Cormorant</button>
+      <button data-val="instrument">Instrument</button></div></div>
+  <div class="tw-section"><label>Grain · 紙紋</label>
+    <div class="tw-slider"><input type="range" id="tw-grain" min="0" max="0.3" step="0.01" />
+      <div class="val" id="tw-grain-val">0.12</div></div></div>
+  <div class="tw-section"><label>Paper · 底色</label>
+    <div class="tw-radio" data-key="paper">
+      <button data-val="warm">Warm</button><button data-val="cool">Cool</button>
+      <button data-val="bone">Bone</button></div></div>
+</div>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
